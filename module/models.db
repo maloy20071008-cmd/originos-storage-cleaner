@@ -1,0 +1,672 @@
+# Source: https://vivoota.vercel.app/catalog.json
+# Catalog generated_at: 2026-12-29T14:14:29.108292+00:00
+# Fetched: 2027-01-01
+# Format: region|brand|label|public_model|codenames|launch|chip|latest_version|id
+# Devices: 667 (iQOO: 103, vivo: 564)
+china|iQOO|iQOO 10 / iQOO 10 Pro|V2217A|PD2217|||16.5.17.1.W10.V000L1|china-iQOO-10-iQOO-10-Pro
+china|iQOO|iQOO 10 Pro|V2218A|PD2218|||16.5.17.1.W10.V000L1|china-iQOO-10-Pro
+china|iQOO|iQOO 11|V2243A|PD2243|2022-12|Snapdragon 8 Gen 2|16.3.13.1.W10.V000L1|china-iQOO-11
+china|iQOO|iQOO 11 Pro (PD2254)|V2254A|PD2254|||16.3.12.2.W10.V000L1|china-iQOO-11-Pro-PD2254-
+china|iQOO|iQOO 11S|V2304A|PD2304|||16.3.13.5.W10.V000L1|china-iQOO-11S
+china|iQOO|iQOO 12|V2307A|PD2307|2023-11|Snapdragon 8 Gen 3|16.2.21.1.W10.V000L1|china-iQOO-12
+china|iQOO|iQOO 12 Pro|V2329A|PD2329|2023-11|Snapdragon 8 Gen 3|16.2.21.3.W10.V000L1|china-iQOO-12-Pro
+china|iQOO|iQOO 13|V2408A|PD2408|2024-12|Snapdragon 8 Elite|16.1.19.11.W10.V000L1|china-iQOO-13
+china|iQOO|iQOO 15|V2505A|PD2505|2025-10|Snapdragon 8 Elite Gen 5|17.1.11.14.W10.V000L1|china-iQOO-15
+china|iQOO|iQOO 15 Ultra|V2546A|PD2546|2026-02|Snapdragon 8 Elite Gen 5|16.0.19.12.W10.V000L1|china-iQOO-15-Ultra
+china|iQOO|iQOO 15T|V2564A|PD2564|2026-01|Dimensity 9500|16.0.13.10.W10.V000L1|china-iQOO-15T
+china|iQOO|iQOO 16|V2606A|PD2606|||17.0.19.17.W10.V000L1|china-iQOO-16
+china|iQOO|IQOO 3|V1955A|PD1955|||8.3.5|china-IQOO-3
+china|iQOO|iQOO 5 Pro|V2024A|PD2024|||8.12.0|china-iQOO-5-Pro
+china|iQOO|iQOO 7|V2049A|PD2049|||6.17.6|china-iQOO-7
+china|iQOO|iQOO 8|V2136A|PD2136|||6.21.0|china-iQOO-8
+china|iQOO|iQOO 8 Pro|V2141A|PD2141|||6.19.7|china-iQOO-8-Pro
+china|iQOO|iQOO 9|V2171A|PD2171|||15.3.19.0.W10.V000L1|china-iQOO-9
+china|iQOO|iQOO 9 Pro|V2172A|PD2172|||15.3.19.0.W10.V000L1|china-iQOO-9-Pro
+china|iQOO|iQOO Monster|V1824BA|PD1824|||1.19.4|china-iQOO-Monster
+china|iQOO|iQOO Neo|V1914A|PD1914|||8.8.38|china-iQOO-Neo
+china|iQOO|iQOO Neo 10|V2425A|PD2425|2024-11|Dimensity 9400+|16.1.17.10.W10.V000L1|china-iQOO-Neo-10
+china|iQOO|iQOO Neo 10 Pro|V2426A|PD2426|2024-11|Dimensity 9400|16.1.18.13.W10.V000L1|china-iQOO-Neo-10-Pro
+china|iQOO|iQOO Neo 10 Pro+|V2463A|PD2463|2025-04|Snapdragon 8 Elite|16.1.21.7.W10.V000L1|china-iQOO-Neo-10-Pro-
+china|iQOO|iQOO Neo 11|V2520A|PD2520|2025-11|Snapdragon 8 Elite Gen 5|16.0.28.2.W10.V000L1|china-iQOO-Neo-11
+china|iQOO|iQOO Neo 8 Pro|V2302A|PD2302|2023-05|Dimensity 9200+|16.3.12.0.W10.V000L1|china-iQOO-Neo-8-Pro
+china|iQOO|iQOO Neo 855竞速版|V1936A|PD1936|||9.16.7|china-iQOO-Neo-855-
+china|iQOO|iQOO Neo 9|V2338A|PD2338|2023-12|Snapdragon 8 Gen 2|16.2.14.1.W10.V000L1|china-iQOO-Neo-9
+china|iQOO|iQOO Neo 9 Pro|V2339A|PD2339|2024-02|Dimensity 9300|16.2.13.1.W10.V000L1|china-iQOO-Neo-9-Pro
+china|iQOO|iQOO Neo10|V2425A|PD2425|||16.1.17.10.W10.V000L1|china-iQOO-Neo10
+china|iQOO|iQOO Neo10 Pro|V2426A|PD2426|||16.1.18.13.W10.V000L1|china-iQOO-Neo10-Pro
+china|iQOO|iQOO Neo10 Pro+|V2463A|PD2463|||16.1.21.7.W10.V000L1|china-iQOO-Neo10-Pro-
+china|iQOO|iQOO Neo11|V2520A|PD2520|||16.0.28.2.W10.V000L1|china-iQOO-Neo11
+china|iQOO|iQOO NEO3|V1981A|PD1981|||1.12.0|china-iQOO-NEO3
+china|iQOO|iQOO Neo5|V2055A|PD2055|||6.12.3|china-iQOO-Neo5
+china|iQOO|iQOO Neo5 SE|V2157A|PD2157|||6.8.2|china-iQOO-Neo5-SE
+china|iQOO|iQOO Neo5 活力版|V2118A|PD2118|||6.21.1|china-iQOO-Neo5-
+china|iQOO|iQOO Neo5S|V2154A|PD2154|||6.22.0|china-iQOO-Neo5S
+china|iQOO|iQOO Neo6|V2196A|PD2196|||15.3.15.3.W10.V000L1|china-iQOO-Neo6
+china|iQOO|iQOO Neo7|V2231A|PD2231|||16.4.16.0.W10.V000L1|china-iQOO-Neo7
+china|iQOO|iQOO Neo7 SE|V2238A|PD2238|||16.3.16.0.W10.V000L1|china-iQOO-Neo7-SE
+china|iQOO|iQOO Neo7 竞速版|V2232A|PD2232|||16.3.15.0.W10.V000L1|china-iQOO-Neo7-
+china|iQOO|iQOO Neo8|V2301A|PD2301|||16.3.17.0.W10.V000L1|china-iQOO-Neo8
+china|iQOO|iQOO Neo8 Pro|V2302A|PD2302|||16.3.12.0.W10.V000L1|china-iQOO-Neo8-Pro
+china|iQOO|iQOO Neo9|V2338A|PD2338|||16.2.14.1.W10.V000L1|china-iQOO-Neo9
+china|iQOO|iQOO Neo9 Pro|V2339A|PD2339|||16.2.13.1.W10.V000L1|china-iQOO-Neo9-Pro
+china|iQOO|iQOO Neo9S Pro|V2339FA|PD2339|||16.2.13.1.W10.V000L1|china-iQOO-Neo9S-Pro
+china|iQOO|iQOO Neo9S Pro+|V2403A|PD2403|||16.2.16.1.W10.V000L1|china-iQOO-Neo9S-Pro-
+china|iQOO|iQOO Pro|V1916A|PD1916|||8.13.12|china-iQOO-Pro
+china|iQOO|iQOO U1|V2023EA|PD2023|||1.19.2|china-iQOO-U1
+china|iQOO|iQOO U1x|V2065A|PD2065|||1.16.6|china-iQOO-U1x
+china|iQOO|iQOO U3|V2061A|PD2061|||1.8.10|china-iQOO-U3
+china|iQOO|iQOO U3x|V2054A|PD2106|||1.12.0|china-iQOO-U3x
+china|iQOO|iQOO U3x 标准版|V2143A|PD2143|||1.5.2|china-iQOO-U3x-
+china|iQOO|iQOO U5|V2165A|PD2165|||12.0.19.22.W10.V000L1|china-iQOO-U5
+china|iQOO|iQOO U5e|V2166A|PD2166|||1.21.0|china-iQOO-U5e
+china|iQOO|iQOO Z1 航海王限量版|V1986A|PD1986|||6.9.10|china-iQOO-Z1-
+china|iQOO|iQOO Z10 Turbo|V2452A|PD2452|2025-04|Dimensity 9400e|16.1.15.3.W10.V000L1|china-iQOO-Z10-Turbo
+china|iQOO|iQOO Z10 Turbo Pro|V2453A|PD2453|2025-04|Snapdragon 8s Gen 4|16.1.22.0.W10.V000L1|china-iQOO-Z10-Turbo-Pro
+china|iQOO|iQOO Z10 Turbo+|V2507A|PD2507|||16.1.16.3.W10.V000L1|china-iQOO-Z10-Turbo-
+china|iQOO|iQOO Z10x|V2445A|PD2445|2025-04|Dimensity 7300|15.0.22.0.W10.V000L1|china-iQOO-Z10x
+china|iQOO|iQOO Z11|V2551A|PD2551|||16.0.17.1.W10.V000L1|china-iQOO-Z11
+china|iQOO|iQOO Z11S|V2603A|PD2603|||16.0.7.12.W10.V000L1|china-iQOO-Z11S
+china|iQOO|iQOO Z1x|V2012A|PD2012|||8.7.30|china-iQOO-Z1x
+china|iQOO|iQOO Z3|V2073A|PD2073|||6.16.4|china-iQOO-Z3
+china|iQOO|iQOO Z5|V2148A|PD2148|||6.17.3-forRecovery|china-iQOO-Z5
+china|iQOO|iQOO Z5x|V2131A|PD2131|||6.7.5|china-iQOO-Z5x
+china|iQOO|iQOO Z6|V2220A|PD2220|||14.2.13.0.W10.V000L1|china-iQOO-Z6
+china|iQOO|iQOO Z6x|V2164A|PD2164|||5.7.36|china-iQOO-Z6x
+china|iQOO|iQOO Z7|V2270A|PD2270|||15.2.10.0.W10.V000L1|china-iQOO-Z7
+china|iQOO|iQOO Z7x|V2272A|PD2272|||13.0.13.56.W10.V000L1|china-iQOO-Z7x
+china|iQOO|iQOO Z8|V2314A|PD2314|||15.2.18.0.W10.V000L1|china-iQOO-Z8
+china|iQOO|iQOO Z8x|V2312A|PD2312|||13.0.14.12.W10.V000L1|china-iQOO-Z8x
+china|iQOO|iQOO Z9|V2361A|PD2361|2024-05|Snapdragon 7 Gen 3|16.2.12.2.W10.V000L1|china-iQOO-Z9
+china|iQOO|iQOO Z9 Turbo|V2352A|PD2352|2024-04|Dimensity 9200+|16.2.17.0.W10.V000L1|china-iQOO-Z9-Turbo
+china|iQOO|iQOO Z9 Turbo+|V2417A|PD2417|||16.2.14.1.W10.V000L1|china-iQOO-Z9-Turbo-
+china|iQOO|iQOO Z9x|V2353A|PD2353|2024-06|Snapdragon 6 Gen 1|14.0.14.16.W10.V000L1|china-iQOO-Z9x
+global|iQOO|iQOO 13|I2401|PD2408F_EX|2024-12|Snapdragon 8 Elite|16.1.24.1.W20.V000L1|global-iQOO-13
+global|iQOO|iQOO 15|I2501|PD2505F_EX|2025-10|Snapdragon 8 Elite Gen 5|16.0.24.4.W20.V000L1|global-iQOO-15
+global|iQOO|iQOO 15R|I2508|PD2536F_EX|2025-11|Dimensity 9400+|16.0.15.2.W20.V000L1|global-iQOO-15R
+global|iQOO|iQOO Neo 10|I2405|PD2453F_EX|2024-11|Dimensity 9400+|16.1.21.5.W20.V000L1|global-iQOO-Neo-10
+india|iQOO|iQOO 11|I2212|PD2243F_EX|2022-12|Snapdragon 8 Gen 2|16.3.10.2.W30.V000L1|india-iQOO-11
+india|iQOO|iQOO 12|I2220|PD2307F_EX|2023-11|Snapdragon 8 Gen 3|17.3.9.2.W30.V000L1|india-iQOO-12
+india|iQOO|iQOO 13|I2401|PD2408F_EX|2024-12|Snapdragon 8 Elite|17.2.12.1.W30.V000L1|india-iQOO-13
+india|iQOO|iQOO 15|I2501|PD2505F_EX|2025-10|Snapdragon 8 Elite Gen 5|17.1.8.10.W30.V000L1|india-iQOO-15
+india|iQOO|iQOO 15R|I2508|PD2536F_EX|2025-11|Dimensity 9400+|17.1.13.2.W30.V000L1|india-iQOO-15R
+india|iQOO|iQOO Neo 10|I2405|PD2453F_EX|2024-11|Dimensity 9400+|16.1.22.0.W30.V000L1|india-iQOO-Neo-10
+india|iQOO|iQOO Neo 10R|I2221|PD2352F_EX|2025-03|Snapdragon 8s Gen 3|17.2.10.3.W30.V000L1|india-iQOO-Neo-10R
+india|iQOO|iQOO Neo 9 Pro|I2304|PD2338F_EX|2024-02|Dimensity 9300|16.2.16.0.W30.V000L1|india-iQOO-Neo-9-Pro
+india|iQOO|iQOO Neo7 Pro|I2217|PD2232F_EX|||16.3.13.0.W30.V000L1|india-iQOO-Neo7-Pro
+india|iQOO|iQOO Neo9 Pro|I2304|PD2338F_EX|||16.2.16.0.W30.V000L1|india-iQOO-Neo9-Pro
+india|iQOO|iQOO Z10 5G|I2407|PD2456F_EX|||16.1.18.0.W30.V000L1|india-iQOO-Z10-5G
+india|iQOO|iQOO Z10 Lite 5G|I2409|PD2443F_EX|||16.1.22.0.W30.V000L1|india-iQOO-Z10-Lite-5G
+india|iQOO|iQOO Z10R 5G|I2410|PD2438F_EX|||16.1.22.0.W30.V000L1|india-iQOO-Z10R-5G
+india|iQOO|iQOO Z10x|I2404|PD2445F_EX|2025-04|Dimensity 7300|16.1.19.0.W30.V000L1|india-iQOO-Z10x
+india|iQOO|iQOO Z11 Lite 44W 5G|I2510|PD2542F_EX|||16.0.23.4.W30.V000L1|india-iQOO-Z11-Lite-44W-5G
+india|iQOO|iQOO Z11 Lite 5G|I2510|PD2542F_EX|||16.0.23.4.W30.V000L1|india-iQOO-Z11-Lite-5G
+india|iQOO|iQOO Z11x|I2507|PD2532F_EX|||16.0.21.1.W30.V000L1|india-iQOO-Z11x
+india|iQOO|iQOO Z9 5G|I2302|PD2346F_EX|2024-04|Dimensity 7200|16.2.16.2.W30.V000L1|india-iQOO-Z9-5G
+india|iQOO|iQOO Z9 Lite|I2306|PD2357F_EX|||16.2.16.0.W30.V000L1|india-iQOO-Z9-Lite
+india|iQOO|iQOO Z9s 5G|I2403|PD2406F_EX|||16.2.16.0.W30.V000L1|india-iQOO-Z9s-5G
+india|iQOO|iQOO Z9s Pro 5G|I2305|PD2404F_EX|||16.2.13.1.W30.V000L1|india-iQOO-Z9s-Pro-5G
+india|iQOO|iQOO Z9x|I2219|PD2353F_EX|2024-06|Snapdragon 6 Gen 1|16.2.16.0.W30.V000L1|india-iQOO-Z9x
+china|vivo|vivo G3|V2443A|PD2443|||15.0.30.0.W10.V000L1|china-vivo-G3
+china|vivo|vivo NEX 3 & NEX 3 5G|V1924A|PD1924|||7.10.31|china-vivo-NEX-3-NEX-3-5G
+china|vivo|vivo NEX 3S|V1950A|PD1950|||7.9.1|china-vivo-NEX-3S
+china|vivo|vivo NEX A|PD1806|PD1806|||9.8.11|china-vivo-NEX-A
+china|vivo|vivo NEX S|PD1805|PD1805|||9.8.19|china-vivo-NEX-S
+china|vivo|vivo NEX 双屏版|V1821A|PD1821|||7.10.22|china-vivo-NEX-
+china|vivo|vivo S1|V1831A|PD1831|||7.8.29|china-vivo-S1
+china|vivo|vivo S10 Pro/S10|V2121A|PD2121|||5.12.7|china-vivo-S10-Pro-S10
+china|vivo|vivo S10e|V2130A|PD2130|||5.8.6|china-vivo-S10e
+china|vivo|vivo S12|V2162A|PD2162|||1.15.1|china-vivo-S12
+china|vivo|vivo S12 Pro|V2163A|PD2163|||1.15.1|china-vivo-S12-Pro
+china|vivo|vivo S15|V2203A|PD2203|||14.2.7.1.W10.V000L1|china-vivo-S15
+china|vivo|vivo S15 Pro|V2207A|PD2207|||14.2.11.5.W10.V000L1|china-vivo-S15-Pro
+china|vivo|vivo S15e|V2190A|PD2190|||13.2.9.10.W10.V000L1|china-vivo-S15e
+china|vivo|vivo S16|V2244A|PD2244|||14.2.14.0.W10.V000L1|china-vivo-S16
+china|vivo|vivo S16 Pro|V2245A|PD2245|||15.2.16.0.W10.V000L1|china-vivo-S16-Pro
+china|vivo|vivo S16e|V2239A|PD2239|||13.2.11.22.W10.V000L1|china-vivo-S16e
+china|vivo|vivo S17|V2283A|PD2283|||15.2.13.0.W10.V000L1|china-vivo-S17
+china|vivo|vivo S17 Pro|V2284A|PD2284|||15.2.19.0.W10.V000L1|china-vivo-S17-Pro
+china|vivo|vivo S17e|V2285A|PD2285|||15.2.18.2.W10.V000L1|china-vivo-S17e
+china|vivo|vivo S17t|V2282A|PD2282|||15.2.15.5.W10.V000L1|china-vivo-S17t
+china|vivo|vivo S18|V2323A|PD2323|||16.2.11.0.W10.V000L1|china-vivo-S18
+china|vivo|vivo S18 Pro|V2344A|PD2344|||16.2.11.0.W10.V000L1|china-vivo-S18-Pro
+china|vivo|vivo S18e|V2334A|PD2334|||16.2.15.0.W10.V000L1|china-vivo-S18e
+china|vivo|vivo S19|V2364A|PD2364|||16.2.12.0.W10.V000L1|china-vivo-S19
+china|vivo|vivo S19 Pro|V2362A|PD2362|||16.2.12.0.W10.V000L1|china-vivo-S19-Pro
+china|vivo|vivo S1Pro 6+128版|V1832A|PD1832|||7.6.14|china-vivo-S1Pro-6-128-
+china|vivo|vivo S20|V2429A|PD2429|||16.1.12.1.W10.V000L1|china-vivo-S20
+china|vivo|vivo S20 Pro|V2430A|PD2430|||16.1.13.2.W10.V000L1|china-vivo-S20-Pro
+china|vivo|vivo S30|V2464A|PD2464|2024-12|Dimensity 9200+|16.1.19.4.W10.V000L1|china-vivo-S30
+china|vivo|vivo S30 Pro Mini|V2465A|PD2465|2024-12|Dimensity 9200+|16.1.13.5.W10.V000L1|china-vivo-S30-Pro-Mini
+china|vivo|vivo S5|V1932A|PD1932|||7.9.19|china-vivo-S5
+china|vivo|vivo S50|V2528A|PD2528|2025-06|Snapdragon 8 Gen 3|16.0.16.1.W10.V000L1|china-vivo-S50
+china|vivo|vivo S50 / vivo S50t / vivo S50t 元气版|V2528A|PD2528|||16.0.16.1.W10.V000L1|china-vivo-S50-vivo-S50t-vivo-S50t-
+china|vivo|vivo S50 Pro Mini|V2527A|PD2527|2025-06|Dimensity 9400e|16.0.19.12.W10.V000L1|china-vivo-S50-Pro-Mini
+china|vivo|vivo S6|V1962A|PD1962|||7.9.6|china-vivo-S6
+china|vivo|vivo S60|V2571A|PD2571|||16.0.11.15.W10.V000L1|china-vivo-S60
+china|vivo|vivo S7|V2020A|PD2020|||7.10.5|china-vivo-S7
+china|vivo|vivo S7e 活力版|V2031A|PD2031|||7.9.12|china-vivo-S7e-
+china|vivo|vivo S7t|V2080A|PD2080|||5.9.1|china-vivo-S7t
+china|vivo|vivo S9|V2072A|PD2072|||5.19.2|china-vivo-S9
+china|vivo|vivo S9e|V2048A|PD2048|||5.11.6|china-vivo-S9e
+china|vivo|vivo T1|V2115A|PD2115|||5.14.2|china-vivo-T1
+china|vivo|vivo T1x|V2123A|PD2123|||5.11.0|china-vivo-T1x
+china|vivo|vivo T2 / iQOO Neo6 SE|V2199GA|PD2199|||14.3.7.18.W10.V000L1|china-vivo-T2-iQOO-Neo6-SE
+china|vivo|vivo T2x|V2188A|PD2188|||13.1.13.0.W10.V000L1|china-vivo-T2x
+china|vivo|vivo U3x|V1928A|PD1928|||1.19.2|china-vivo-U3x
+china|vivo|vivo V3|PD1524|PD1524|||1.24.1|china-vivo-V3
+china|vivo|vivo V3M A|PD1524B|PD1524B|||1.18.0|china-vivo-V3M-A
+china|vivo|vivo V3Max|PD1523|PD1523|||1.30.5|china-vivo-V3Max
+china|vivo|vivo X Flip (PD2256)|V2256A|PD2256|||16.3.16.0.W10.V000L1|china-vivo-X-Flip-PD2256-
+china|vivo|vivo X Fold|V2178A|PD2178|||15.3.14.1.W10.V000L1|china-vivo-X-Fold
+china|vivo|vivo X Fold+|V2229A|PD2229|||16.4.14.0.W10.V000L1|china-vivo-X-Fold-
+china|vivo|vivo X Fold2|V2266A|PD2266|||16.3.18.1.W10.V000L1|china-vivo-X-Fold2
+china|vivo|vivo X Fold3|V2303A|PD2303|2024-03|Snapdragon 8 Gen 2|16.2.19.1.W10.V000L1|china-vivo-X-Fold3
+china|vivo|vivo X Fold3 Pro|V2337A|PD2337|2024-03|Snapdragon 8 Gen 3|16.2.18.6.W10.V000L1|china-vivo-X-Fold3-Pro
+china|vivo|vivo X Fold5|V2436A|PD2436|2025-06|Snapdragon 8 Elite|16.1.17.12.W10.V000L1|china-vivo-X-Fold5
+china|vivo|vivo X Fold6|V2545A|PD2545|||16.0.16.0.W10.V000L1|china-vivo-X-Fold6
+china|vivo|vivo X Note|V2170A|PD2170|||15.3.17.10.W10.V000L1|china-vivo-X-Note
+china|vivo|vivo X1|PD1216|PD1216|||2.12.0|china-vivo-X1
+china|vivo|vivo X100|V2309A|PD2309|2023-11|Dimensity 9300|16.2.17.4.W10.V000L1|china-vivo-X100
+china|vivo|vivo X100 Pro|V2324A|PD2324|2023-11|Dimensity 9300|16.2.13.1.W10.V000L1|china-vivo-X100-Pro
+china|vivo|vivo X100 Ultra|V2366GA|PD2366|2024-05|Snapdragon 8 Gen 3|16.2.20.0.W10.V000L1|china-vivo-X100-Ultra
+china|vivo|vivo X100s|V2359A|PD2359|2024-05|Dimensity 9300+|16.2.17.4.W10.V000L1|china-vivo-X100s
+china|vivo|vivo X100s Pro|V2324HA|PD2324|||16.2.13.1.W10.V000L1|china-vivo-X100s-Pro
+china|vivo|vivo X1S|PD1216B|PD1216B|||1.13.5|china-vivo-X1S
+china|vivo|vivo X1St|PD1216T|PD1216T|||1.25.0|china-vivo-X1St
+china|vivo|vivo X20|PD1709|PD1709|||8.15.15|china-vivo-X20
+china|vivo|vivo X200 (PD2415)|V2415A|PD2415|||16.1.13.1.W10.V000L1|china-vivo-X200-PD2415-
+china|vivo|vivo X200 Pro|V2405A|PD2405|2024-10|Dimensity 9400|16.1.24.23.W10.V000L1|china-vivo-X200-Pro
+china|vivo|vivo X200 Pro Mini|V2419A|PD2419|2024-10|Dimensity 9400|16.1.13.1.W10.V000L1|china-vivo-X200-Pro-Mini
+china|vivo|vivo X200 Ultra|V2454A|PD2454|2025-04|Snapdragon 8 Elite|16.1.20.8.W10.V000L1|china-vivo-X200-Ultra
+china|vivo|vivo X200s|V2458A|PD2458|||16.1.13.1.W10.V000L1|china-vivo-X200s
+china|vivo|vivo X20Plus UD|PD1710|PD1710|||8.10.20|china-vivo-X20Plus-UD
+china|vivo|vivo X21i A|PD1801|PD1801|||6.16.34|china-vivo-X21i-A
+china|vivo|vivo X21S|V1814A|PD1814|||7.2.18|china-vivo-X21S
+china|vivo|vivo X21UD|PD1728|PD1728|||7.10.25|china-vivo-X21UD
+china|vivo|vivo X23|V1809A|PD1809|||7.6.22|china-vivo-X23
+china|vivo|vivo X23 幻彩版（A）|V1816A|PD1816|||7.3.19|china-vivo-X23-A-
+china|vivo|vivo X27|V1829A|PD1829|||7.7.40|china-vivo-X27
+china|vivo|vivo X27 8G+128G版|V1838A|PD1838|||7.9.37|china-vivo-X27-8G-128G-
+china|vivo|vivo X27 Pro|V1836A|PD1836|||7.6.26|china-vivo-X27-Pro
+china|vivo|vivo X3|PD1227T|PD1227T|||1.31.2|china-vivo-X3
+china|vivo|vivo X30 Pro|V1938A|PD1938|||9.2.6|china-vivo-X30-Pro
+china|vivo|vivo X300|V2509A|PD2509|2025-10|Dimensity 9500|16.0.30.28.W10.V000L1|china-vivo-X300
+china|vivo|vivo X300 E|V2612A|PD2612|||16.0.10.8.W10.V000L1|china-vivo-X300-E
+china|vivo|vivo X300 Pro|V2502A|PD2502|2025-10|Dimensity 9500|16.0.30.28.W10.V000L1|china-vivo-X300-Pro
+china|vivo|vivo X300 Ultra|V2547A|PD2547|2026-04|Snapdragon 8 Elite Gen 5|16.0.22.14.W10.V000L1|china-vivo-X300-Ultra
+china|vivo|vivo X300s|V2548A|PD2548|2026-01|Dimensity 9500|16.0.14.11.W10.V000L1|china-vivo-X300s
+china|vivo|vivo X3F|PD1227F|PD1227F|||1.24.1|china-vivo-X3F
+china|vivo|vivo X3V|PD1227V|PD1227V|||1.22.0|china-vivo-X3V
+china|vivo|vivo X5|PD1401L|PD1401L|||6.17.0|china-vivo-X5
+china|vivo|vivo X50|V2001A|PD2001|||7.15.1|china-vivo-X50
+china|vivo|vivo X50 Pro|V2005A|PD2005|||7.12.6|china-vivo-X50-Pro
+china|vivo|vivo X50 Pro+|V2011A|PD2011|||7.11.0|china-vivo-X50-Pro-
+china|vivo|vivo X500 Pro|V2608A|PD2608|||17.0.15.22.W10.V000L1|china-vivo-X500-Pro
+china|vivo|vivo X500 Pro Max|V2602A|PD2602|||17.0.15.22.W10.V000L1|china-vivo-X500-Pro-Max
+china|vivo|vivo X5F|PD1401F|PD1401F|||1.21.8|china-vivo-X5F
+china|vivo|vivo X5M|PD1401CL|PD1401CL|||1.18.0|china-vivo-X5M
+china|vivo|vivo X5Max F|PD1408F|PD1408F|||1.22.0|china-vivo-X5Max-F
+china|vivo|vivo X5Max L|PD1408L|PD1408L|||1.23.1|china-vivo-X5Max-L
+china|vivo|vivo X5Max V|PD1408V|PD1408V|||1.23.1|china-vivo-X5Max-V
+china|vivo|vivo X5Max+|PD1408BL|PD1408BL|||1.16.0|china-vivo-X5Max--2
+china|vivo|vivo X5Max铂金版|PD1424L|PD1424L|||1.12.0|china-vivo-X5Max-
+china|vivo|vivo X5Pro电信版|PD1421V|PD1421V|||1.25.0|china-vivo-X5Pro--2
+china|vivo|vivo X5Pro移动版|PD1421D|PD1421D|||2.29.0|china-vivo-X5Pro-
+china|vivo|vivo X5S|PD1401BL|PD1401BL|||1.22.5|china-vivo-X5S
+china|vivo|vivo X5V|PD1401V|PD1401V|||1.23.1|china-vivo-X5V
+china|vivo|vivo X60|V2046A|PD2046|||5.17.0|china-vivo-X60
+china|vivo|vivo X60 Pro+|V2056A|PD2056|||5.12.7|china-vivo-X60-Pro-
+china|vivo|vivo X60 曲屏版|V2047A|PD2047|||5.14.6|china-vivo-X60-
+china|vivo|vivo X60t|V2085A|PD2085|||5.12.5|china-vivo-X60t
+china|vivo|vivo X6Plus|PD1515A|PD1515A|||1.21.1|china-vivo-X6Plus
+china|vivo|vivo X6Plus远航版|PD1515BA|PD1515BA|||3.12.0|china-vivo-X6Plus-
+china|vivo|vivo X6S全网通|PD1415BA|PD1415BA|||3.12.0|china-vivo-X6S-
+china|vivo|vivo X6全网通|PD1415A|PD1415A|||1.20.1|china-vivo-X6--2
+china|vivo|vivo X6移动版|PD1415D|PD1415D|||1.21.0|china-vivo-X6-
+china|vivo|vivo X7|PD1602|PD1602|||3.12.2|china-vivo-X7
+china|vivo|vivo X70|PD2135|PD2135|||5.14.8|china-vivo-X70
+china|vivo|vivo X70 Pro+|V2145A|PD2145|||5.18.1|china-vivo-X70-Pro-
+china|vivo|vivo X70t|V2134A|PD2134|||5.13.10|china-vivo-X70t
+china|vivo|vivo X7Plus|PD1603|PD1603|||3.12.1|china-vivo-X7Plus
+china|vivo|vivo X80|V2183A|PD2183|||16.4.16.0.W10.V000L1|china-vivo-X80
+china|vivo|vivo X80 Pro|V2185A|PD2185|||16.4.16.0.W10.V000L1|china-vivo-X80-Pro
+china|vivo|vivo X80 Pro 天玑 9000 版|V2186A|PD2186|||16.4.16.0.W10.V000L1|china-vivo-X80-Pro-9000-
+china|vivo|vivo X90 / vivo X90s|V2241A|PD2241|||16.3.15.6.W10.V000L1|china-vivo-X90-vivo-X90s
+china|vivo|vivo X90 Pro|V2242A|PD2242|2022-11|Dimensity 9200|16.3.14.0.W10.V000L1|china-vivo-X90-Pro
+china|vivo|vivo X90 Pro+|V2227A|PD2227|2022-11|Snapdragon 8 Gen 2|16.3.14.0.W10.V000L1|china-vivo-X90-Pro-
+china|vivo|vivo X9i|PD1616|PD1616|||7.17.1|china-vivo-X9i
+china|vivo|vivo X9Plus|PD1619|PD1619|||7.16.6|china-vivo-X9Plus
+china|vivo|vivo X9s|PD1616B|PD1616B|||8.20.30|china-vivo-X9s
+china|vivo|vivo X9s Plus|PD1635|PD1635|||8.20.15|china-vivo-X9s-Plus
+china|vivo|vivo Xplay|PD1225T|PD1225T|||8.9.0|china-vivo-Xplay
+china|vivo|vivo Xplay3S|PD1303|PD1303|||7.1.0|china-vivo-Xplay3S
+china|vivo|vivo Xplay5A|PD1522A|PD1522A|||3.13.0|china-vivo-Xplay5A
+china|vivo|vivo Xplay5S|PD1516A|PD1516A|||3.13.0|china-vivo-Xplay5S
+china|vivo|vivo Xplay6|PD1610|PD1610|||7.13.11|china-vivo-Xplay6
+china|vivo|vivo XShot|PD1302|PD1302|||6.17.1|china-vivo-XShot
+china|vivo|vivo Y10|V2140A|PD2140|||1.13.1|china-vivo-Y10
+china|vivo|vivo Y10 (t1 版) / vivo Y32t|V2168A|PD2168|||11.0.17.1.W50.V000L1|china-vivo-Y10-t1-vivo-Y32t
+china|vivo|vivo Y10 (t2 版) / vivo Y32t / iQOO U5X|V2180A|PD2180|||11.0.11.27.W10.V000L1|china-vivo-Y10-t2-vivo-Y32t-iQOO-U5X
+china|vivo|vivo Y100|V2313A|PD2313|||14.1.23.0.W10.V000L1|china-vivo-Y100
+china|vivo|vivo Y100+ / vivo Y200i / vivo Y200+|V2354A|PD2354|||14.0.16.25.W10.V000L1|china-vivo-Y100-vivo-Y200i-vivo-Y200-
+china|vivo|vivo Y100i 长续航版|V2312BA|PD2312|||13.0.14.12.W10.V000L1|china-vivo-Y100i-
+china|vivo|vivo Y100t|V2314DA|PD2314|||15.2.18.0.W10.V000L1|china-vivo-Y100t
+china|vivo|vivo Y11|V2236A|PD2236|||12.0.8.15.W10.V000L1|china-vivo-Y11
+china|vivo|vivo Y11it|PD1224CT|PD1224CT|||1.18.4|china-vivo-Y11it
+china|vivo|vivo Y11iw|PD1224CWO|PD1224CWO|||1.8.1|china-vivo-Y11iw
+china|vivo|vivo Y12|V2317A|PD2317|||13.0.12.18.W10.V000L1|china-vivo-Y12
+china|vivo|vivo Y13|PD1304CT|PD1304CT|||2.15.0|china-vivo-Y13
+china|vivo|vivo Y13L|PD1304CL|PD1304CL|||1.20.0|china-vivo-Y13L
+china|vivo|vivo Y15t|PD1304T|PD1304T|||1.22.0|china-vivo-Y15t
+china|vivo|vivo Y17w|PD1222WO|PD1222WO|||2.17.0|china-vivo-Y17w
+china|vivo|vivo Y18L|PD1402L|PD1402L|||1.24.3|china-vivo-Y18L
+china|vivo|vivo Y19t|PD1226T|PD1226T|||1.23.0|china-vivo-Y19t
+china|vivo|vivo Y20|PD1311T|PD1311T|||1.27.1|china-vivo-Y20
+china|vivo|vivo Y200|V2343A|PD2343|||15.1.19.1.W10.V000L1|china-vivo-Y200
+china|vivo|vivo Y200 GT / vivo Y200 Pro 企业定制版|V2361GA|PD2361|||16.2.12.2.W10.V000L1|china-vivo-Y200-GT-vivo-Y200-Pro-
+china|vivo|vivo Y200t|V2353DA|PD2353|||14.0.14.16.W10.V000L1|china-vivo-Y200t
+china|vivo|vivo Y22iL|PD1309BL|PD1309BL|||1.24.5|china-vivo-Y22iL
+china|vivo|vivo Y23L|PD1419L|PD1419L|||2.3.0|china-vivo-Y23L
+china|vivo|vivo Y27|PD1410L|PD1410L|||1.22.0|china-vivo-Y27
+china|vivo|vivo Y28L|PD1403L|PD1403L|||1.21.0|china-vivo-Y28L
+china|vivo|vivo Y29L|PD1420L|PD1420L|||1.16.1|china-vivo-Y29L
+china|vivo|vivo Y3|V1901A|PD1901|||1.23.17|china-vivo-Y3
+china|vivo|vivo Y30 2021|V2034A|PD2034|||1.13.11|china-vivo-Y30-2021
+china|vivo|vivo Y300 / vivo Y300c|V2435A|PD2435|||16.1.16.0.W10.V000L1|china-vivo-Y300-vivo-Y300c
+china|vivo|vivo Y300 GT|V2452GA|PD2452|||16.1.15.3.W10.V000L1|china-vivo-Y300-GT
+china|vivo|vivo Y300 Pro|V2410A|PD2410|||15.1.21.1.W10.V000L1|china-vivo-Y300-Pro
+china|vivo|vivo Y300 Pro+|V2456A|PD2456|2024-08|Snapdragon 7 Gen 3|16.1.15.4.W10.V000L1|china-vivo-Y300-Pro-
+china|vivo|vivo Y300i|V2444A|PD2444|||15.0.22.2.W10.V000L1|china-vivo-Y300i
+china|vivo|vivo Y300t / vivo Y300+|V2445EA|PD2445D|||16.1.16.0.W10.V000L1|china-vivo-Y300t-vivo-Y300-
+china|vivo|vivo Y30g|V2066BA|PD2066B|||1.12.0|china-vivo-Y30g
+china|vivo|vivo Y30标准版|V2036A|PD2036|||1.13.11|china-vivo-Y30--2
+china|vivo|vivo Y30活力版|V2066A|PD2066|||1.12.1|china-vivo-Y30-
+china|vivo|vivo Y31A|PD1505|PD1505|||3.18.0|china-vivo-Y31A
+china|vivo|vivo Y31s|V2054A|PD2054|||1.19.0|china-vivo-Y31s
+china|vivo|vivo Y31s (t2版)|V2054A|PD2092|||1.6.5|china-vivo-Y31s-t2-
+china|vivo|vivo Y32|V2158A|PD2158|||11.0.14.31.W10.V000L1|china-vivo-Y32
+china|vivo|vivo Y33|PD1422L|PD1422L|||1.13.0|china-vivo-Y33
+china|vivo|vivo Y33t|V2317A|PD2317|||13.0.12.18.W10.V000L1|china-vivo-Y33t
+china|vivo|vivo Y35 / vivo Y35m / vivo Y53t / iQOO Z7i / vivo Y10 (t2版） / vivo Y35m / vivo Y35|V2230A|PD2230|||13.0.23.13.W10.V000L1|china-vivo-Y35-vivo-Y35m-vivo-Y53t-iQOO-Z7i-vivo-Y10-t2-vivo-Y35m-vivo-Y35
+china|vivo|vivo Y35+ / vivo Y35m+ / vivo Y55t / vivo Y78 (t1) / vivo Y78m (t1) / vivo Y100i|V2279A|PD2279|||13.0.21.0.W10.V000L1|china-vivo-Y35-vivo-Y35m-vivo-Y55t-vivo-Y78-t1-vivo-Y78m-t1-vivo-Y100i
+china|vivo|vivo Y35A|PD1502A|PD1502A|||1.18.0|china-vivo-Y35A
+china|vivo|vivo Y36 / vivo Y36m / vivo Y36i / vivo Y36s / vivo G2|V2318A|PD2318|||13.0.16.0.W50.V000L1|china-vivo-Y36-vivo-Y36m-vivo-Y36i-vivo-Y36s-vivo-G2
+china|vivo|vivo Y36c / vivo Y37|V2357A|PD2357|||14.0.20.8.W10.V000L1|china-vivo-Y36c-vivo-Y37
+china|vivo|vivo Y36t|V2327A|PD2327|||14.0.17.5.W10.V000L1|china-vivo-Y36t
+china|vivo|vivo Y37 Pro|V2354A|PD2354|||14.0.16.25.W10.V000L1|china-vivo-Y37-Pro
+china|vivo|vivo Y37c|V2442A|PD2442|||14.0.18.1.W10.V000L1|china-vivo-Y37c
+china|vivo|vivo Y37m|V2357EA|PD2357|||14.0.20.8.W10.V000L1|china-vivo-Y37m
+china|vivo|vivo Y37t / vivo Y37+ / vivo Y50 (2025) / vivo Y50i / vivo Y50e / vivo Y50s|V2443A|PD2443|||15.0.30.0.W10.V000L1|china-vivo-Y37t-vivo-Y37-vivo-Y50-2025-vivo-Y50i-vivo-Y50e-vivo-Y50s
+china|vivo|vivo Y3标准版|V1930A|PD1930|||1.14.20|china-vivo-Y3-
+china|vivo|vivo Y50|V1965A|PD1965|||1.17.0|china-vivo-Y50
+china|vivo|vivo Y500 (PD2506)|V2506A|PD2506|||16.1.15.0.W10.V000L1|china-vivo-Y500-PD2506-
+china|vivo|vivo Y500 Pro|V2516A|PD2516|||16.1.11.0.W10.V000L1|china-vivo-Y500-Pro
+china|vivo|vivo Y500i / vivo Y500s / vivo Y6 / vivo Y6a / vivo G5i / vivo G5z|V2531A|PD2531|||16.0.15.1.W10.V000L1|china-vivo-Y500i-vivo-Y500s-vivo-Y6-vivo-Y6a-vivo-G5i-vivo-G5z
+china|vivo|vivo Y50m / vivo Y50c|V2443BA|PD2443|||15.0.30.0.W10.V000L1|china-vivo-Y50m-vivo-Y50c
+china|vivo|vivo Y50t|PD2023E|PD2023E|||2.12.0|china-vivo-Y50t
+china|vivo|vivo Y51高配版|PD1510|PD1510|||4.21.1|china-vivo-Y51-
+china|vivo|vivo Y52s|V2057A|PD2057|||1.15.11|china-vivo-Y52s
+china|vivo|vivo Y53s|V2111A|PD2111|||5.9.2|china-vivo-Y53s
+china|vivo|vivo Y53s(t1版)|V2069A|PD2069|||1.13.6|china-vivo-Y53s-t1-
+china|vivo|vivo Y54s|V2068A|PD2068|||1.25.1|china-vivo-Y54s
+china|vivo|vivo Y55|PD1613|PD1613|||1.19.27|china-vivo-Y55
+china|vivo|vivo Y5S|V1934A|PD1934|||1.18.16|china-vivo-Y5S
+china|vivo|vivo Y60 / vivo Y6t / vivo Y6e / vivo Y60m / vivo Y60s m 版 / iQOO Z11i|V2559A|PD2559|||16.0.15.0.W10.V000L1|china-vivo-Y60-vivo-Y6t-vivo-Y6e-vivo-Y60m-vivo-Y60s-m-iQOO-Z11i
+china|vivo|vivo Y600|V2607A|PD2607|||16.0.11.5.W10.V000L1|china-vivo-Y600
+china|vivo|vivo Y600 Turbo / vivo Y600k Turbo|V2553A|PD2553|||16.0.11.8.W10.V000L1|china-vivo-Y600-Turbo-vivo-Y600k-Turbo
+china|vivo|vivo Y623|PD1419F|PD1419F|||2.2.0|china-vivo-Y623
+china|vivo|vivo Y627|PD1410F|PD1410F|||1.21.2|china-vivo-Y627
+china|vivo|vivo Y66|PD1621|PD1621|||1.13.1|china-vivo-Y66
+china|vivo|vivo Y66i|PD1621B|PD1621B|||1.9.25|china-vivo-Y66i
+china|vivo|vivo Y67|PD1612|PD1612|||1.11.52|china-vivo-Y67
+china|vivo|vivo Y69|PD1705|PD1705|||1.12.18|china-vivo-Y69
+china|vivo|vivo Y6m / iQOO Z11x|V2532BA|PD2532|||16.0.22.0.W10.V000L1|china-vivo-Y6m-iQOO-Z11x
+china|vivo|vivo Y70s|V2002A|PD2002|||1.19.8|china-vivo-Y70s
+china|vivo|vivo Y70t|V2002A|PD2019|||1.21.0|china-vivo-Y70t
+china|vivo|vivo Y71|PD1731|PD1731|||5.11.20|china-vivo-Y71
+china|vivo|vivo Y71s|V1731CA|PD1731C|||5.10.18|china-vivo-Y71s
+china|vivo|vivo Y71t|V2102A|PD2102|||5.10.1|china-vivo-Y71t
+china|vivo|vivo Y75|PD1718|PD1718|||1.14.19|china-vivo-Y75
+china|vivo|vivo Y75s|PD2069K|PD2069K|||1.5.1|china-vivo-Y75s
+china|vivo|vivo Y76S(t1版）|V2156A|PD2156|||5.18.7|china-vivo-Y76S-t1-
+china|vivo|vivo Y77|V2219A|PD2219|||13.1.16.1.W10.V000L1|china-vivo-Y77
+china|vivo|vivo Y77e（t1版）|V2166BA|PD2224|||1.22.18|china-vivo-Y77e-t1-
+china|vivo|vivo Y77t / vivo Y78 / vivo Y78m|V2278A|PD2278|||13.0.26.7.W10.V000L1|china-vivo-Y77t-vivo-Y78-vivo-Y78m
+china|vivo|vivo Y78+ / vivo Y78+ (t1)|V2271A|PD2271|||14.1.20.1.W10.V000L1|china-vivo-Y78-vivo-Y78-t1-
+china|vivo|vivo Y78t|V2312BA|PD2312|||13.0.14.12.W10.V000L1|china-vivo-Y78t
+china|vivo|vivo Y79|PD1708|PD1708|||1.24.25|china-vivo-Y79
+china|vivo|vivo Y7s|V1913A|PD1913|||1.18.1|china-vivo-Y7s
+china|vivo|vivo Y81|V1732A|PD1732|||5.11.35|china-vivo-Y81
+china|vivo|vivo Y83|PD1803|PD1803|||1.29.15|china-vivo-Y83
+china|vivo|vivo Y85|PD1730|PD1730|||5.13.18|china-vivo-Y85
+china|vivo|vivo Y89|V1730EA|PD1730E|||5.11.31|china-vivo-Y89
+china|vivo|vivo Y91|PD1818E|PD1818E|||5.10.33|china-vivo-Y91
+china|vivo|vivo Y923|PD1419V|PD1419V|||2.2.0|china-vivo-Y923
+china|vivo|vivo Y927|PD1410V|PD1410V|||1.22.1|china-vivo-Y927
+china|vivo|vivo Y93|V1818A|PD1818|||5.10.26|china-vivo-Y93
+china|vivo|vivo Y93 标准版|V1818BA|PD1818B|||5.10.33|china-vivo-Y93-
+china|vivo|vivo Y937|PD1503|PD1503|||3.18.0|china-vivo-Y937
+china|vivo|vivo Y93s|V1818CA|PD1818C|||5.10.42|china-vivo-Y93s
+china|vivo|vivo Y97|V1813A|PD1813|||7.10.31|china-vivo-Y97
+china|vivo|vivo Y9s|V1945A|PD1945|||1.13.21|china-vivo-Y9s
+china|vivo|vivo Z1i|V1801A0|PD1730C|||6.14.10|china-vivo-Z1i
+china|vivo|vivo Z3|V1813BA|PD1813B|||7.8.28|china-vivo-Z3
+china|vivo|vivo Z3x|V1730GA|PD1730G|||8.10.33|china-vivo-Z3x
+china|vivo|vivo Z5|V1921A|PD1921|||7.8.31|china-vivo-Z5
+china|vivo|vivo Z5i|V1941A|PD1941|||7.9.2|china-vivo-Z5i
+china|vivo|vivo Z5x|V1911A|PD1911|||7.2.25|china-vivo-Z5x
+china|vivo|vivo Z6|V1963A|PD1963|||7.7.1|china-vivo-Z6
+global|vivo|vivo NEX|PD1805F_EX|PD1805F_EX|||8.12.4|global-vivo-NEX
+global|vivo|vivo NEX 3|PD1924F_EX|PD1924F_EX|||6.17.5|global-vivo-NEX-3
+global|vivo|vivo T1 / vivo Y55 / iQOO Z6|V2153|PD2201F_EX|||14.2.14.0.W20.V000L1|global-vivo-T1-vivo-Y55-iQOO-Z6
+global|vivo|vivo T4 Lite 5G / vivo Y19 5G / vivo Y19s GT 5G / vivo Y29s 5G / vivo Y29t 5G / iQOO Z10 Lite 5G|V2509|PD2443F_EX|||16.1.20.0.W30.V000L1|global-vivo-T4-Lite-5G-vivo-Y19-5G-vivo-Y19s-GT-5G-vivo-Y29s-5G-vivo-Y29t-5G-iQOO-Z10-Lite-5G
+global|vivo|vivo T5 / vivo Y31d / vivo Y31d Pro|V2583|PD2533F_EX|||16.0.7.22.W20.V000L1|global-vivo-T5-vivo-Y31d-vivo-Y31d-Pro
+global|vivo|vivo T5e / vivo Y05e|V2628|PD2577F_EX|||16.0.9.8.W30.V000L1|global-vivo-T5e-vivo-Y05e
+global|vivo|vivo T5x 5G / vivo Y51 Pro 5G / iQOO Z11x 5G / iQOO Z11xa 5G|V2545|PD2532F_EX|||16.0.21.0.W20.V000L1|global-vivo-T5x-5G-vivo-Y51-Pro-5G-iQOO-Z11x-5G-iQOO-Z11xa-5G
+global|vivo|vivo V11|PD1814F_EX|PD1814F_EX|||8.8.4|global-vivo-V11
+global|vivo|vivo V11i|PD1813F_EX|PD1813F_EX|||8.8.20|global-vivo-V11i
+global|vivo|vivo V15|vivo 1819|PD1831F_EX|||8.1.35|global-vivo-V15
+global|vivo|vivo V15 Pro|PD1832F_EX|PD1832F_EX|||8.8.1|global-vivo-V15-Pro
+global|vivo|vivo V17|vivo 1920|PD1945F_EX|||9.8.14|global-vivo-V17
+global|vivo|vivo V17 Neo|vivo 1907|PD1913F_EX|||8.7.19|global-vivo-V17-Neo
+global|vivo|vivo V20|V2025|PD2039F_EX|||6.21.9|global-vivo-V20
+global|vivo|vivo V20 SE|V2022|PD2038F_EX|||8.9.18|global-vivo-V20-SE
+global|vivo|vivo V21|V2050|PD2083F_EX|||36.9.21|global-vivo-V21
+global|vivo|vivo V21e|V2061|PD2107F_EX|||6.7.16|global-vivo-V21e
+global|vivo|vivo V23|V2130|PD2167F_EX|||14.2.19.1.W30.V000L1|global-vivo-V23
+global|vivo|vivo V23 5G|PD2167BF_EX|PD2167BF_EX|||13.1.14.0.W20|global-vivo-V23-5G
+global|vivo|vivo V23e|V2115|PD2150F_EX|||6.18.0|global-vivo-V23e
+global|vivo|vivo V25 Pro|V2158|PD2204F_EX|||14.2.19.20.W20.V000L1|global-vivo-V25-Pro
+global|vivo|vivo V25e|V2201|PD2214F_EX|||14.2.32.0.W20.V000L1|global-vivo-V25e
+global|vivo|vivo V27|V2231|PD2269F_EX|||15.2.26.1.W20.V000L1|global-vivo-V27
+global|vivo|vivo V27e / vivo T2|V2237|PD2268F_EX|||15.2.25.0.W20.V000L1|global-vivo-V27e-vivo-T2
+global|vivo|vivo V29|V2250|PD2283F_EX|||15.2.21.0.W20.V000L1|global-vivo-V29
+global|vivo|vivo V29e 5G|V2303|PD2325F_EX|||15.2.34.0.W20.V000L1|global-vivo-V29e-5G
+global|vivo|vivo V30|V2318|PD2323F_EX|||16.2.9.3.W30.V000L1|global-vivo-V30
+global|vivo|vivo V30 Lite / vivo V40 SE / vivo Y100 / vivo Y200|V2342|PD2358F_EX|||16.2.13.1.W20.V000L1|global-vivo-V30-Lite-vivo-V40-SE-vivo-Y100-vivo-Y200
+global|vivo|vivo V30 Lite 5G / vivo V30 SE / vivo V40 SE 5G / vivo Y200e 5G|V2327|PD2341F_EX|||16.2.15.0.W30.V000L1|global-vivo-V30-Lite-5G-vivo-V30-SE-vivo-V40-SE-5G-vivo-Y200e-5G
+global|vivo|vivo V30e / vivo V40 Lite 5G|V2339|PD2343F_EX|||16.2.17.0.W20.V000L1|global-vivo-V30e-vivo-V40-Lite-5G
+global|vivo|vivo V40|V2348|PD2363F_EX|||16.2.15.0.W20.V000L1|global-vivo-V40
+global|vivo|vivo V40 Lite 5G / vivo V40 SE 80W / vivo Y300 5G|V2417|PD2418F_EX|||16.2.18.1.W20.V000L1|global-vivo-V40-Lite-5G-vivo-V40-SE-80W-vivo-Y300-5G
+global|vivo|vivo V50|V2427|PD2437F_EX|||16.1.17.1.W20.V000L1|global-vivo-V50
+global|vivo|vivo V50 Lite / vivo V60 Lite|V2441|PD2448F_EX|||16.1.15.0.W20.V000L1|global-vivo-V50-Lite-vivo-V60-Lite
+global|vivo|vivo V50 Lite 5G|V2440|PD2447F_EX|||15.0.6.0.W30.V000L1|global-vivo-V50-Lite-5G
+global|vivo|vivo V60 / vivo T4 Pro|V2511|PD2503F_EX|||16.1.14.0.W20.V000L1|global-vivo-V60-vivo-T4-Pro
+global|vivo|vivo V60 Lite 5G / vivo V70 Lite 5G / iQOO Z10R 5G|V2529|PD2512F_EX|||16.1.19.5.W20.V000L1|global-vivo-V60-Lite-5G-vivo-V70-Lite-5G-iQOO-Z10R-5G
+global|vivo|vivo V7|PD1718F_EX|PD1718F_EX|||3.13.7|global-vivo-V7
+global|vivo|vivo V7+|PD1708BF_EX|PD1708BF_EX|||3.12.1|global-vivo-V7-
+global|vivo|vivo V7+ (PD1708F_EX)|PD1708F_EX|PD1708F_EX|||3.12.3|global-vivo-V7-PD1708F_EX-
+global|vivo|vivo V70|V2538|PD2529F_EX|||16.0.22.2.W20.V000L1|global-vivo-V70
+global|vivo|vivo V70 FE|V2550|PD2539F_EX|||16.0.21.2.W20.V000L1|global-vivo-V70-FE
+global|vivo|vivo V70 Lite / vivo Y500|V2584|PD2558F_EX|||16.0.13.2.W20.V000L1|global-vivo-V70-Lite-vivo-Y500
+global|vivo|vivo V9|PD1730F_EX|PD1730F_EX|||6.13.11|global-vivo-V9
+global|vivo|vivo V9 (PD1730CF_EX)|PD1730CF_EX|PD1730CF_EX|||6.13.7|global-vivo-V9-PD1730CF_EX-
+global|vivo|vivo V9 Youth|PD1730BF_EX|PD1730BF_EX|||6.12.13|global-vivo-V9-Youth
+global|vivo|vivo X Fold3 Pro|V2330|PD2337F_EX|2024-03|Snapdragon 8 Gen 3|16.2.13.0.W30.V000L1|global-vivo-X-Fold3-Pro
+global|vivo|vivo X Fold6|V2559|PD2545F_EX|||17.0.12.6.W20.V000L1|global-vivo-X-Fold6
+global|vivo|vivo X100 Pro|V2309|PD2324F_EX|2023-11|Dimensity 9300|16.2.16.0.W30.V000L1|global-vivo-X100-Pro
+global|vivo|vivo X200|V2415|PD2415F_EX|2024-10|Dimensity 9400|16.1.14.0.W30.V000L1|global-vivo-X200
+global|vivo|vivo X200 FE|V2503|PD2465F_EX|||16.1.16.0.W20.V000L1|global-vivo-X200-FE
+global|vivo|vivo X200 Pro|V2413|PD2405F_EX|2024-10|Dimensity 9400|16.1.18.0.W30.V000L1|global-vivo-X200-Pro
+global|vivo|vivo X21|PD1728F_EX|PD1728F_EX|||6.10.11|global-vivo-X21
+global|vivo|vivo X300|V2515|PD2509F_EX|2025-10|Dimensity 9500|16.0.26.0.W20.V000L1|global-vivo-X300
+global|vivo|vivo X300 FE|V2537|PD2527F_EX|||16.0.20.2.W20.V000L1|global-vivo-X300-FE
+global|vivo|vivo X300 Pro|V2514|PD2502F_EX|2025-10|Dimensity 9500|16.0.18.2.W30.V000L1|global-vivo-X300-Pro
+global|vivo|vivo X300 Ultra|V2562|PD2547F_EX|2026-04|Snapdragon 8 Elite Gen 5|16.0.7.9.W20.V000L1|global-vivo-X300-Ultra
+global|vivo|vivo X50|vivo 1939|PD2006F_EX|||8.18.9|global-vivo-X50
+global|vivo|vivo X50 Pro|vivo 2006|PD2005F_EX|||8.13.7|global-vivo-X50-Pro
+global|vivo|vivo X500 E / vivo V80|V2656|PD2620F_EX|||17.0.11.1.W20.V000L1|global-vivo-X500-E-vivo-V80
+global|vivo|vivo X500 Pro Max|V2610|PD2602F_EX|||17.0.22.3.W20.V000L1|global-vivo-X500-Pro-Max
+global|vivo|vivo X60 Pro|V2046|PD2059F_EX|||6.9.12|global-vivo-X60-Pro
+global|vivo|vivo X80 Lite / vivo V25|V2208|PD2215F_EX|||15.3.16.0.W20.V000L1|global-vivo-X80-Lite-vivo-V25
+global|vivo|vivo X80 Pro|V2145|PD2185F_EX|||15.3.12.0.W30.V000L1|global-vivo-X80-Pro
+global|vivo|vivo X90 Pro|V2219|PD2242F_EX|2022-11|Dimensity 9200|16.4.9.1.W30.V000L1|global-vivo-X90-Pro
+global|vivo|vivo Y01|V2118|PD2140F_EX|||36.21.5|global-vivo-Y01
+global|vivo|vivo Y02|V2213|PD2236F_EX|||12.0.14.6.W20.V000L1|global-vivo-Y02
+global|vivo|vivo Y02s / vivo Y16|V2203|PD2216F_EX|||12.0.38.0.W30.V000L1|global-vivo-Y02s-vivo-Y16
+global|vivo|vivo Y03 / vivo Y18 / vivo Y18s / vivo Y18e|V2332|PD2327F_EX|||16.2.13.2.W20.V000L1|global-vivo-Y03-vivo-Y18-vivo-Y18s-vivo-Y18e
+global|vivo|vivo Y03t / vivo Y19s / vivo Y19s 5G / vivo Y19s Pro|V2344|PD2420F_EX|||15.1.25.0.W30.V000L1|global-vivo-Y03t-vivo-Y19s-vivo-Y19s-5G-vivo-Y19s-Pro
+global|vivo|vivo Y04 / vivo Y04e / vivo Y04s / vivo Y19e|V2430|PD2442F_EX|||16.2.7.1.W20.V000L1|global-vivo-Y04-vivo-Y04e-vivo-Y04s-vivo-Y19e
+global|vivo|vivo Y05 / vivo Y05i / vivo Y11d / vivo Y11e|V2556|PD2541F_EX|||16.0.12.10.W30.V000L1|global-vivo-Y05-vivo-Y05i-vivo-Y11d-vivo-Y11e
+global|vivo|vivo Y11|PD1930F_EX|PD1930F_EX|||6.8.55|global-vivo-Y11
+global|vivo|vivo Y11s|V2028|PD2042F_EX|||38.16.8|global-vivo-Y11s
+global|vivo|vivo Y15|PD1901BF_EX|PD1901BF_EX|||6.12.21|global-vivo-Y15
+global|vivo|vivo Y15s|PD2140IF_EX|PD2140IF_EX|||36.22.1|global-vivo-Y15s
+global|vivo|vivo Y17|vivo 1904|PD1901F_EX|||1.59.3|global-vivo-Y17
+global|vivo|vivo Y17s|V2310|PD2317F_EX|||15.2.24.1.W30.V000L1|global-vivo-Y17s
+global|vivo|vivo Y19|vivo 1915|PD1934F_EX|||8.9.22|global-vivo-Y19
+global|vivo|vivo Y1s|vivo 1929|PD2014F_EX|||1.13.41|global-vivo-Y1s
+global|vivo|vivo Y20|V2027|PD2034F_EX|||1.9.27|global-vivo-Y20
+global|vivo|vivo Y20 (PD2034EF_EX)|PD2034EF_EX|PD2034EF_EX|||38.16.8|global-vivo-Y20-PD2034EF_EX-
+global|vivo|vivo Y21|V2111|PD2139F_EX|||36.19.7|global-vivo-Y21
+global|vivo|vivo Y21 (PD1309CW_EX)|PD1309CW_EX|PD1309CW_EX|||1.15.1|global-vivo-Y21-PD1309CW_EX-
+global|vivo|vivo Y21s|V2152|PD2138F_EX|||36.19.1|global-vivo-Y21s
+global|vivo|vivo Y22 / vivo Y22t|V2207|PD2226F_EX|||14.2.12.0.W30.V000L1|global-vivo-Y22-vivo-Y22t
+global|vivo|vivo Y27|V2249|PD2281F_EX|||15.2.23.0.W20.V000L1|global-vivo-Y27
+global|vivo|vivo Y27s / vivo Y36|V2322|PD2280F_EX|||15.2.18.0.W20.V000L1|global-vivo-Y27s-vivo-Y36
+global|vivo|vivo Y28s|V2356|PD2357F_EX|||14.0.16.1.W30.V000L1|global-vivo-Y28s
+global|vivo|vivo Y29|V2434|PD2446F_EX|||16.1.11.0.W20.V000L1|global-vivo-Y29
+global|vivo|vivo Y30|PD1987F_EX|PD1987F_EX|||6.17.2|global-vivo-Y30
+global|vivo|vivo Y30 (PD1987BF_EX)|PD1987BF_EX|PD1987BF_EX|||36.9.43|global-vivo-Y30-PD1987BF_EX-
+global|vivo|vivo Y31|PD2050F_EX|PD2050F_EX|||36.6.3|global-vivo-Y31
+global|vivo|vivo Y33s|V2109|PD2147F_EX|||36.19.1|global-vivo-Y33s
+global|vivo|vivo Y35|V2205|PD2225F_EX|||14.2.13.3.W20.V000L1|global-vivo-Y35
+global|vivo|vivo Y37|PD1503F_EX|PD1503F_EX|||2.6.0|global-vivo-Y37
+global|vivo|vivo Y400 / iQOO Z10 Lite|V2455|PD2470F_EX|||16.1.14.1.W20.V000L1|global-vivo-Y400-iQOO-Z10-Lite
+global|vivo|vivo Y50|PD1965EF_EX|PD1965EF_EX|||48.10.10|global-vivo-Y50
+global|vivo|vivo Y51|PD1510F_EX|PD1510F_EX|||1.19.0|global-vivo-Y51
+global|vivo|vivo Y53s|V2057|PD2103F_EX|||38.12.0|global-vivo-Y53s
+global|vivo|vivo Y65|PD1621BF_EX|PD1621BF_EX|||1.18.2|global-vivo-Y65
+global|vivo|vivo Y71|PD1731F_EX|PD1731F_EX|||1.19.2|global-vivo-Y71
+global|vivo|vivo Y81|PD1732F_EX|PD1732F_EX|||2.7.6|global-vivo-Y81
+global|vivo|vivo Y81 (PD1732CF_EX)|PD1732CF_EX|PD1732CF_EX|||1.26.2|global-vivo-Y81-PD1732CF_EX-
+global|vivo|vivo Y83|PD1803BF_EX|PD1803BF_EX|||1.23.3|global-vivo-Y83
+global|vivo|vivo Y85|PD1803F_EX|PD1803F_EX|||1.23.10|global-vivo-Y85
+global|vivo|vivo Y91|PD1818CF_EX|PD1818CF_EX|||1.13.0|global-vivo-Y91
+global|vivo|vivo Y91C|PD1818HF_EX|PD1818HF_EX|||1.22.2|global-vivo-Y91C
+global|vivo|vivo Y91i|PD1818GF_EX|PD1818GF_EX|||1.22.2|global-vivo-Y91i
+global|vivo|vivo Y93 Lite|PD1818F_EX|PD1818F_EX|||1.21.1|global-vivo-Y93-Lite
+india|vivo|JOVI V50|V2427|PD2437F_EX|||16.1.17.1.W30.V000L1|india-JOVI-V50
+india|vivo|JOVI Y29s 5G|V2459|PD2443F_EX|||16.1.22.0.W30.V000L1|india-JOVI-Y29s-5G
+india|vivo|JOVI Y39 5G|V2444|PD2444F_EX|||16.1.15.1.W30.V000L1|india-JOVI-Y39-5G
+india|vivo|vivo NEX|PD1805F_EX|PD1805F_EX|||8.70.9|india-vivo-NEX
+india|vivo|vivo S1|vivo 1907|PD1913F_EX|||9.72.26|india-vivo-S1
+india|vivo|vivo S1 Pro|vivo 1920|PD1945F_EX|||9.78.14|india-vivo-S1-Pro
+india|vivo|vivo S2|V2576|PD2575F_EX|||16.0.16.2.W30.V000L1|india-vivo-S2
+india|vivo|vivo T1 / vivo T1 44W|V2153|PD2201F_EX|||14.2.14.2.W30.V000L1|india-vivo-T1-vivo-T1-44W
+india|vivo|vivo T1 5G|V2141|PD2165F_EX|||14.2.22.4.W30.V000L1|india-vivo-T1-5G
+india|vivo|vivo T1 Pro 5G|V2151|PD2193F_EX|||14.2.12.0.W30.V000L1|india-vivo-T1-Pro-5G
+india|vivo|vivo T1x / vivo Y33T / vivo Y21T|V2143|PD2142F_EX|||13.1.20.0.W30.V000L1|india-vivo-T1x-vivo-Y33T-vivo-Y21T
+india|vivo|vivo T2 5G / vivo Y100A 5G|V2240|PD2251F_EX|||15.2.18.1.W30.V000L1|india-vivo-T2-5G-vivo-Y100A-5G
+india|vivo|vivo T2 Pro 5G|V2321|PD2285F_EX|||15.2.21.3.W30.V000L1|india-vivo-T2-Pro-5G
+india|vivo|vivo T2x 5G / vivo Y56 5G|V2253|PD2230F_EX|||15.2.16.6.W30.V000L1|india-vivo-T2x-5G-vivo-Y56-5G
+india|vivo|vivo T3 5G|V2334|PD2346F_EX|2024-03|Dimensity 7200|16.2.16.2.W30.V000L1|india-vivo-T3-5G
+india|vivo|vivo T3 Lite 5G|V2356|PD2357F_EX|||16.2.16.0.W30.V000L1|india-vivo-T3-Lite-5G
+india|vivo|vivo T3 Pro 5G|V2404|PD2404F_EX|||16.2.13.1.W30.V000L1|india-vivo-T3-Pro-5G
+india|vivo|vivo T3 Ultra|V2426|PD2362F_EX|2024-09|Dimensity 9200+|16.2.15.2.W30.V000L1|india-vivo-T3-Ultra
+india|vivo|vivo T3x 5G|V2338|PD2353F_EX|||16.2.16.0.W30.V000L1|india-vivo-T3x-5G
+india|vivo|vivo T4 5G|V2502|PD2456F_EX|||16.1.18.0.W30.V000L1|india-vivo-T4-5G
+india|vivo|vivo T4 Lite 5G|V2509|PD2443F_EX|||16.1.22.0.W30.V000L1|india-vivo-T4-Lite-5G
+india|vivo|vivo T4 Pro|V2510|PD2503F_EX|||16.1.15.2.W30.V000L1|india-vivo-T4-Pro
+india|vivo|vivo T4 Ultra|V2504|PD2430F_EX|||16.1.14.2.W30.V000L1|india-vivo-T4-Ultra
+india|vivo|vivo T4R 5G|V2518|PD2438F_EX|||16.1.22.0.W30.V000L1|india-vivo-T4R-5G
+india|vivo|vivo T4x 5G|V2437|PD2445F_EX|||16.1.19.0.W30.V000L1|india-vivo-T4x-5G
+india|vivo|vivo T5 Lite 5G|V2603|PD2542F_EX|||16.0.23.4.W30.V000L1|india-vivo-T5-Lite-5G
+india|vivo|vivo T5e|V2628|PD2577F_EX|||16.0.9.11.W30.V000L1|india-vivo-T5e
+india|vivo|vivo T5x 5G|V2545|PD2532F_EX|||16.0.21.1.W30.V000L1|india-vivo-T5x-5G
+india|vivo|vivo U10|PD1928F_EX|PD1928F_EX|||1.70.12|india-vivo-U10
+india|vivo|vivo U20|PD1941F_EX|PD1941F_EX|||1.70.11|india-vivo-U20
+india|vivo|vivo V1|PD1502F_EX|PD1502F_EX|||2.6.1|india-vivo-V1
+india|vivo|vivo V11|PD1813F_EX|PD1813F_EX|||8.70.21|india-vivo-V11
+india|vivo|vivo V11 Pro|PD1814F_EX|PD1814F_EX|||8.70.5|india-vivo-V11-Pro
+india|vivo|vivo V15|vivo 1819|PD1831F_EX|||8.70.29|india-vivo-V15
+india|vivo|vivo V15 Pro|PD1832F_EX|PD1832F_EX|||8.71.16|india-vivo-V15-Pro
+india|vivo|vivo V17|vivo 1920|PD1948F_EX|||8.75.20|india-vivo-V17
+india|vivo|vivo V17 Pro|PD1931F_EX|PD1931F_EX|||9.70.39|india-vivo-V17-Pro
+india|vivo|vivo V19|PD1969F_EX|PD1969F_EX|||6.72.8|india-vivo-V19
+india|vivo|vivo V1Max|PD1503F_EX|PD1503F_EX|||2.6.0|india-vivo-V1Max
+india|vivo|vivo V20 2021|V2040|PD2067F_EX|||6.71.10|india-vivo-V20-2021
+india|vivo|vivo V20 Pro|vivo 2018|PD2020F_EX|||8.72.0|india-vivo-V20-Pro
+india|vivo|vivo V20 SE|V2022|PD2038F_EX|||8.79.22|india-vivo-V20-SE
+india|vivo|vivo V21|V2050|PD2083F_EX|||6.73.28|india-vivo-V21
+india|vivo|vivo V21e 5G|V2055|PD2102F_EX|||13.2.11.5.W40.V000L1|india-vivo-V21e-5G
+india|vivo|vivo V23|V2130|PD2167F_EX|||14.2.19.3.W30.V000L1|india-vivo-V23
+india|vivo|vivo V23 5G|PD2167BF_EX|PD2167BF_EX|||13.1.14.0.W30|india-vivo-V23-5G
+india|vivo|vivo V23 Pro|V2132|PD2163F_EX|||3.15.4|india-vivo-V23-Pro
+india|vivo|vivo V23e 5G|V2126|PD2159F_EX|||3.13.3|india-vivo-V23e-5G
+india|vivo|vivo V25|V2202|PD2215F_EX|||15.3.16.0.W30.V000L1|india-vivo-V25
+india|vivo|vivo V25 Pro|V2158|PD2204F_EX|||14.2.20.0.W30.V000L1|india-vivo-V25-Pro
+india|vivo|vivo V27|V2231|PD2269F_EX|||15.2.26.1.W30.V000L1|india-vivo-V27
+india|vivo|vivo V27 Pro|V2230|PD2245F_EX|||15.2.25.1.W30.V000L1|india-vivo-V27-Pro
+india|vivo|vivo V29|V2250|PD2283F_EX|||15.2.21.0.W30.V000L1|india-vivo-V29
+india|vivo|vivo V29 Pro|V2251|PD2284F_EX|||15.2.33.1.W30.V000L1|india-vivo-V29-Pro
+india|vivo|vivo V29e 5G|V2317|PD2313F_EX|||15.2.30.1.W30.V000L1|india-vivo-V29e-5G
+india|vivo|vivo V3|PD1524F_EX|PD1524F_EX|||1.17.2|india-vivo-V3
+india|vivo|vivo V3 Max|PD1523F_EX|PD1523F_EX|||2.8.17|india-vivo-V3-Max
+india|vivo|vivo V30|V2318|PD2323F_EX|||16.2.14.2.W30.V000L1|india-vivo-V30
+india|vivo|vivo V30 Lite 5G|V2327|PD2341F_EX|||16.2.17.0.W30.V000L1|india-vivo-V30-Lite-5G
+india|vivo|vivo V30 Pro|V2319|PD2332F_EX|||16.2.18.0.W30.V000L1|india-vivo-V30-Pro
+india|vivo|vivo V30 SE|V2349|PD2341F_EX|||16.2.17.0.W30.V000L1|india-vivo-V30-SE
+india|vivo|vivo V30e|V2339|PD2343F_EX|||16.2.18.2.W30.V000L1|india-vivo-V30e
+india|vivo|vivo V40|V2348|PD2363F_EX|||16.2.16.1.W30.V000L1|india-vivo-V40
+india|vivo|vivo V40 Lite 5G|V2340|PD2343F_EX|||16.2.18.2.W30.V000L1|india-vivo-V40-Lite-5G
+india|vivo|vivo V40 Pro|V2347|PD2362F_EX|||16.2.15.2.W30.V000L1|india-vivo-V40-Pro
+india|vivo|vivo V40 SE 5G|V2337|PD2341F_EX|||16.2.17.0.W30.V000L1|india-vivo-V40-SE-5G
+india|vivo|vivo V40e|V2403|PD2406F_EX|||16.2.16.0.W30.V000L1|india-vivo-V40e
+india|vivo|vivo V5|PD1612F_EX|PD1612F_EX|||3.14.9|india-vivo-V5
+india|vivo|vivo V50|V2427|PD2437F_EX|||16.1.17.1.W30.V000L1|india-vivo-V50
+india|vivo|vivo V50e|V2428|PD2438F_EX|||16.1.22.0.W30.V000L1|india-vivo-V50e
+india|vivo|vivo V5Plus|PD1624F_EX|PD1624F_EX|||3.11.0|india-vivo-V5Plus
+india|vivo|vivo V5s|PD1612DF_EX|PD1612DF_EX|||3.14.2|india-vivo-V5s
+india|vivo|vivo V60|V2511|PD2503F_EX|2025-08|Snapdragon 7 Gen 4|16.1.15.2.W30.V000L1|india-vivo-V60
+india|vivo|vivo V60e|V2513|PD2504F_EX|||16.1.20.0.W30.V000L1|india-vivo-V60e
+india|vivo|vivo V7|PD1718F_EX|PD1718F_EX|||3.13.2|india-vivo-V7
+india|vivo|vivo V7+|PD1708F_EX|PD1708F_EX|||3.12.4|india-vivo-V7-
+india|vivo|vivo V70|V2538|PD2529F_EX|||16.0.23.1.W30.V000L1|india-vivo-V70
+india|vivo|vivo V70 Elite|V2548|PD2528F_EX|||16.0.14.2.W30.V000L1|india-vivo-V70-Elite
+india|vivo|vivo V70 FE|V2550|PD2539F_EX|||16.0.21.2.W30.V000L1|india-vivo-V70-FE
+india|vivo|vivo V80 Lite 5G|V2576|PD2575F_EX|||16.0.16.2.W30.V000L1|india-vivo-V80-Lite-5G
+india|vivo|vivo V9|PD1730F_EX|PD1730F_EX|||6.70.5|india-vivo-V9
+india|vivo|vivo V9 Pro|PD1730CF_EX|PD1730CF_EX|||6.70.10|india-vivo-V9-Pro
+india|vivo|vivo V9 Youth|PD1730BF_EX|PD1730BF_EX|||6.70.8|india-vivo-V9-Youth
+india|vivo|vivo X Fold3 Pro|V2330|PD2337F_EX|2024-03|Snapdragon 8 Gen 3|16.2.15.2.W30.V000L1|india-vivo-X-Fold3-Pro
+india|vivo|vivo X Fold5|V2429|PD2436F_EX|2025-06|Snapdragon 8 Elite|17.2.7.41.W30.V000L1|india-vivo-X-Fold5
+india|vivo|vivo X100|V2308|PD2309F_EX|2023-11|Dimensity 9300|16.2.18.1.W30.V000L1|india-vivo-X100
+india|vivo|vivo X100 Pro|V2309|PD2324F_EX|2023-11|Dimensity 9300|16.2.18.0.W30.V000L1|india-vivo-X100-Pro
+india|vivo|vivo X200|V2415|PD2415F_EX|2024-10|Dimensity 9400|17.2.11.5.W30.V000L1|india-vivo-X200
+india|vivo|vivo X200 FE|V2503|PD2465F_EX|||16.1.16.0.W30.V000L1|india-vivo-X200-FE
+india|vivo|vivo X200 Pro|V2413|PD2405F_EX|2024-10|Dimensity 9400|16.1.19.1.W30.V000L1|india-vivo-X200-Pro
+india|vivo|vivo X200T|V2561|PD2458F_EX|||17.1.10.6.W30.V000L1|india-vivo-X200T
+india|vivo|vivo X21|PD1728F_EX|PD1728F_EX|||6.70.8|india-vivo-X21
+india|vivo|vivo X300|V2515|PD2509F_EX|2025-10|Dimensity 9500|16.0.26.0.W30.V000L1|india-vivo-X300
+india|vivo|vivo X300 FE|V2537|PD2527F_EX|||17.1.5.7.W30.V000L1|india-vivo-X300-FE
+india|vivo|vivo X300 Pro|V2514|PD2502F_EX|2025-10|Dimensity 9500|16.0.26.0.W30.V000L1|india-vivo-X300-Pro
+india|vivo|vivo X300 Ultra|V2562|PD2547F_EX|2026-04|Snapdragon 8 Elite Gen 5|17.1.6.41.W30.V000L1|india-vivo-X300-Ultra
+india|vivo|vivo X50|vivo 1939|PD2006F_EX|||8.71.24|india-vivo-X50
+india|vivo|vivo X50 Pro|vivo 2006|PD2005F_EX|||8.84.9|india-vivo-X50-Pro
+india|vivo|vivo X60|V2045|PD2046F_EX|||6.74.17|india-vivo-X60
+india|vivo|vivo X60 Pro|V2046|PD2059F_EX|||6.73.16|india-vivo-X60-Pro
+india|vivo|vivo X60 Pro+|V2047|PD2056F_EX|||8.71.0|india-vivo-X60-Pro-
+india|vivo|vivo X70 Pro|V2105|PD2135F_EX|||36.13.14|india-vivo-X70-Pro
+india|vivo|vivo X70 Pro +|V2114|PD2145F_EX|||38.4.2|india-vivo-X70-Pro-
+india|vivo|vivo X80|V2144|PD2183F_EX|||15.3.12.25.W30.V000L1|india-vivo-X80
+india|vivo|vivo X80 Pro|V2145|PD2185F_EX|||15.3.13.5.W30.V000L1|india-vivo-X80-Pro
+india|vivo|vivo X90|V2218|PD2241F_EX|||16.3.11.2.W30.V000L1|india-vivo-X90
+india|vivo|vivo X90 Pro|V2219|PD2242F_EX|2022-11|Dimensity 9200|16.4.11.6.W30.V000L1|india-vivo-X90-Pro
+india|vivo|vivo Y01|PD2140NF_EX|PD2140NF_EX|||3.5.7|india-vivo-Y01
+india|vivo|vivo Y02|V2213|PD2236F_EX|||12.0.14.6.W30.V000L1|india-vivo-Y02
+india|vivo|vivo Y02t|PD2236IF_EX|PD2236IF_EX|||13.0.30.1.W30.V000L1|india-vivo-Y02t
+india|vivo|vivo Y03|V2332|PD2327F_EX|||16.2.14.2.W30.V000L1|india-vivo-Y03
+india|vivo|vivo Y04|V2430|PD2442F_EX|||15.1.27.0.W30.V000L1|india-vivo-Y04
+india|vivo|vivo Y04e|V2532|PD2442F_EX|||15.1.27.0.W30.V000L1|india-vivo-Y04e
+india|vivo|vivo Y04s|V2531|PD2442F_EX|||15.1.27.0.W30.V000L1|india-vivo-Y04s
+india|vivo|vivo Y05|V2556|PD2541F_EX|||16.0.14.1.W30.V000L1|india-vivo-Y05
+india|vivo|vivo Y05e|V2606|PD2577F_EX|||16.0.9.11.W30.V000L1|india-vivo-Y05e
+india|vivo|vivo Y05i|V2556|PD2541F_EX|||16.0.14.1.W30.V000L1|india-vivo-Y05i
+india|vivo|vivo Y100 5G|V2239|PD2257F_EX|||15.2.17.0.W30.V000L1|india-vivo-Y100-5G
+india|vivo|vivo Y11 (2019)|PD1930F_EX|PD1930F_EX|||6.71.3|india-vivo-Y11-2019-
+india|vivo|vivo Y11 5G|V2575|PD2542F_EX|||16.0.23.4.W30.V000L1|india-vivo-Y11-5G
+india|vivo|vivo Y11d|V2555|PD2541F_EX|||16.0.14.1.W30.V000L1|india-vivo-Y11d
+india|vivo|vivo Y11e|V2577|PD2541F_EX|||16.0.14.1.W30.V000L1|india-vivo-Y11e
+india|vivo|vivo Y12|PD1901BF_EX|PD1901BF_EX|||6.72.23|india-vivo-Y12
+india|vivo|vivo Y12s|V2042|PD2036F_EX|||8.71.22|india-vivo-Y12s
+india|vivo|vivo Y15C|PD2140JF_EX|PD2140JF_EX|||3.10.5|india-vivo-Y15C
+india|vivo|vivo Y15s|V2118|PD2140F_EX|||36.25.1|india-vivo-Y15s
+india|vivo|vivo Y17(4+128)|vivo 1904|PD1901F_EX|||1.70.15|india-vivo-Y17-4-128-
+india|vivo|vivo Y17s|V2310|PD2317F_EX|||15.2.25.0.W30.V000L1|india-vivo-Y17s
+india|vivo|vivo Y18|V2333|PD2327F_EX|||16.2.14.2.W30.V000L1|india-vivo-Y18
+india|vivo|vivo Y18e|V2350|PD2327F_EX|||16.2.14.2.W30.V000L1|india-vivo-Y18e
+india|vivo|vivo Y18i|V2414|PD2360F_EX|||14.0.12.18.W30.V000L1|india-vivo-Y18i
+india|vivo|vivo Y18s|V2410|PD2327F_EX|||16.2.15.0.W30.V000L1|india-vivo-Y18s
+india|vivo|vivo Y18t|V2408|PD2360F_EX|||14.0.12.18.W30.V000L1|india-vivo-Y18t
+india|vivo|vivo Y19|vivo 1915|PD1934F_EX|||8.71.22|india-vivo-Y19
+india|vivo|vivo Y19 5G|V2432|PD2443F_EX|||16.1.22.0.W30.V000L1|india-vivo-Y19-5G
+india|vivo|vivo Y19e|V2431|PD2442F_EX|||15.1.27.0.W30.V000L1|india-vivo-Y19e
+india|vivo|vivo Y19s GT 5G|V2526|PD2443F_EX|||16.1.22.0.W30.V000L1|india-vivo-Y19s-GT-5G
+india|vivo|vivo Y1s|vivo 1929|PD2014F_EX|||1.70.32|india-vivo-Y1s
+india|vivo|vivo Y200 5G|V2307|PD2326F_EX|||15.2.19.0.W30.V000L1|india-vivo-Y200-5G
+india|vivo|vivo Y200 Pro 5G|V2303|PD2313F_EX|||15.2.30.1.W30.V000L1|india-vivo-Y200-Pro-5G
+india|vivo|vivo Y200e 5G|V2336|PD2341F_EX|||16.2.17.0.W30.V000L1|india-vivo-Y200e-5G
+india|vivo|vivo Y20A|V2026|PD2060F_EX|||1.73.24|india-vivo-Y20A
+india|vivo|vivo Y20G|V2037|PD2066F_EX|||6.71.10|india-vivo-Y20G
+india|vivo|vivo Y20i|V2027|PD2034F_EX|||1.71.9|india-vivo-Y20i
+india|vivo|vivo Y20T|V2129|PD2093F_EX|||36.8.17|india-vivo-Y20T
+india|vivo|vivo Y21 (2021)|V2111|PD2139F_EX|||36.22.2|india-vivo-Y21-2021-
+india|vivo|vivo Y21 5G|V2553|PD2542F_EX|||16.0.23.4.W30.V000L1|india-vivo-Y21-5G
+india|vivo|vivo Y21(2016)|PD1309CW_EX|PD1309CW_EX|||1.16.5|india-vivo-Y21-2016-
+india|vivo|vivo Y21A|PD2139JF_EX|PD2139JF_EX|||12.1.10.3.W30.V000L1|india-vivo-Y21A
+india|vivo|vivo Y21G|V2152|PD2138F_EX|||36.21.1|india-vivo-Y21G
+india|vivo|vivo Y21L|PD1309F_EX|PD1309F_EX|||1.17.2|india-vivo-Y21L
+india|vivo|vivo Y21T / vivo Y21e|V2131|PD2158F_EX|||12.0.12.5.W30.V000L1|india-vivo-Y21T-vivo-Y21e
+india|vivo|vivo Y22|V2207|PD2226F_EX|||14.2.13.1.W30.V000L1|india-vivo-Y22
+india|vivo|vivo Y27|V2249|PD2281F_EX|||15.2.23.0.W30.V000L1|india-vivo-Y27
+india|vivo|vivo Y28 5G|V2315|PD2318F_EX|||15.2.21.0.W30.V000L1|india-vivo-Y28-5G
+india|vivo|vivo Y28e 5G|V2407|PD2357F_EX|||16.2.16.0.W30.V000L1|india-vivo-Y28e-5G
+india|vivo|vivo Y28s 5G|V2346|PD2357F_EX|||16.2.16.0.W30.V000L1|india-vivo-Y28s-5G
+india|vivo|vivo Y29 5G|V2420|PD2421F_EX|||16.2.11.1.W30.V000L1|india-vivo-Y29-5G
+india|vivo|vivo Y29s 5G|V2446|PD2443F_EX|||16.1.22.0.W30.V000L1|india-vivo-Y29s-5G
+india|vivo|vivo Y29t 5G|V2527|PD2443F_EX|||16.1.22.0.W30.V000L1|india-vivo-Y29t-5G
+india|vivo|vivo Y30|PD1987F_EX|PD1987F_EX|||6.70.72|india-vivo-Y30
+india|vivo|vivo Y300 5G|V2416|PD2418F_EX|||16.2.18.1.W30.V000L1|india-vivo-Y300-5G
+india|vivo|vivo Y300+ 5G|V2422|PD2422F_EX|||16.2.18.0.W30.V000L1|india-vivo-Y300-5G-2
+india|vivo|vivo Y31 (2021)|PD2050F_EX|PD2050F_EX|||6.72.1|india-vivo-Y31-2021-
+india|vivo|vivo Y31 5G|V2521|PD2511F_EX|||16.1.14.0.W30.V000L1|india-vivo-Y31-5G
+india|vivo|vivo Y31 Pro 5G|V2534|PD2445F_EX|||16.1.19.0.W30.V000L1|india-vivo-Y31-Pro-5G
+india|vivo|vivo Y31e 5G|V2533|PD2511F_EX|||16.1.14.0.W30.V000L1|india-vivo-Y31e-5G
+india|vivo|vivo Y31L|PD1505F_EX|PD1505F_EX|||1.12.15|india-vivo-Y31L
+india|vivo|vivo Y31s 5G|V2614|PD2511F_EX|||16.1.14.0.W30.V000L1|india-vivo-Y31s-5G
+india|vivo|vivo Y33s|V2109|PD2147F_EX|||36.21.3|india-vivo-Y33s
+india|vivo|vivo Y35|V2205|PD2225F_EX|||14.2.13.3.W30.V000L1|india-vivo-Y35
+india|vivo|vivo Y36|V2247|PD2280F_EX|||15.2.18.0.W30.V000L1|india-vivo-Y36
+india|vivo|vivo Y38 5G|V2343|PD2343F_EX|||16.2.18.2.W30.V000L1|india-vivo-Y38-5G
+india|vivo|vivo Y39 5G|V2436|PD2444F_EX|||16.1.15.1.W30.V000L1|india-vivo-Y39-5G
+india|vivo|vivo Y3s|V2044|PD2074F_EX|||6.70.80|india-vivo-Y3s
+india|vivo|vivo Y400|V2506|PD2469F_EX|2025-05|Snapdragon 4 Gen 2|16.1.14.0.W30.V000L1|india-vivo-Y400
+india|vivo|vivo Y400 Pro 5G|V2439|PD2451F_EX|||16.1.16.0.W30.V000L1|india-vivo-Y400-Pro-5G
+india|vivo|vivo Y50|PD1965F_EX|PD1965F_EX|||1.70.26|india-vivo-Y50
+india|vivo|vivo Y51|V2024|PD2044F_EX|||6.78.15|india-vivo-Y51
+india|vivo|vivo Y51 Pro 5G|V2544|PD2532F_EX|||16.0.21.1.W30.V000L1|india-vivo-Y51-Pro-5G
+india|vivo|vivo Y53|PD1628F_EX|PD1628F_EX|||3.2.2|india-vivo-Y53
+india|vivo|vivo Y53s|V2058|PD2103F_EX|||1.78.3|india-vivo-Y53s
+india|vivo|vivo Y55L|PD1613F_EX|PD1613F_EX|||1.21.4|india-vivo-Y55L
+india|vivo|vivo Y55s|PD1613BF_EX|PD1613BF_EX|||1.19.2|india-vivo-Y55s
+india|vivo|vivo Y58 5G|V2355|PD2354F_EX|||16.2.14.0.W30.V000L1|india-vivo-Y58-5G
+india|vivo|vivo Y66|PD1612BF_EX|PD1612BF_EX|||2.11.2|india-vivo-Y66
+india|vivo|vivo Y69|PD1705F_EX|PD1705F_EX|||1.17.0|india-vivo-Y69
+india|vivo|vivo Y71|PD1731F_EX|PD1731F_EX|||1.17.3|india-vivo-Y71
+india|vivo|vivo Y72 5G|V2060|PD2112F_EX|||6.73.20|india-vivo-Y72-5G
+india|vivo|vivo Y73|V2059|PD2078F_EX|||6.73.3|india-vivo-Y73
+india|vivo|vivo Y75|V2115|PD2150F_EX|||36.18.0|india-vivo-Y75
+india|vivo|vivo Y75 5G|V2142|PD2166F_EX|||3.18.3|india-vivo-Y75-5G
+india|vivo|vivo Y81|PD1732F_EX|PD1732F_EX|||2.70.12|india-vivo-Y81
+india|vivo|vivo Y81i|PD1732CF_EX|PD1732CF_EX|||1.71.4|india-vivo-Y81i
+india|vivo|vivo Y83|PD1803BF_EX|PD1803BF_EX|||1.71.1|india-vivo-Y83
+india|vivo|vivo Y83 Pro|PD1803F_EX|PD1803F_EX|||1.71.1|india-vivo-Y83-Pro
+india|vivo|vivo Y90|PD1917F_EX|PD1917F_EX|||1.71.10|india-vivo-Y90
+india|vivo|vivo Y91|PD1818GF_EX|PD1818GF_EX|||1.72.1|india-vivo-Y91
+india|vivo|vivo Y91i|PD1818HF_EX|PD1818HF_EX|||1.72.1|india-vivo-Y91i
+india|vivo|vivo Y93|PD1818CF_EX|PD1818CF_EX|||1.72.0|india-vivo-Y93
+india|vivo|vivo Y95|PD1818F_EX|PD1818F_EX|||1.70.11|india-vivo-Y95
+india|vivo|vivo Z10|PD1708CF_EX|PD1708CF_EX|||3.7.5|india-vivo-Z10
+india|vivo|vivo Z1Pro|PD1911F_EX|PD1911F_EX|||7.70.35|india-vivo-Z1Pro
+india|vivo|vivo Z1X|PD1921F_EX|PD1921F_EX|||8.72.1|india-vivo-Z1X
