@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# OriginOS Storage Cleaner - late_start service.
+# Vivo Storage Cleaner - late_start service.
 # Waits for boot completion, runs clean.sh --auto, then repeats on a configurable
 # schedule while the phone stays booted. clean.sh honors AUTO_ON_BOOT, the
 # interval, battery/charging/Wi-Fi/quiet-hours/battery-temperature/screen-off

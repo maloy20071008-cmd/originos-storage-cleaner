@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# OriginOS Storage Cleaner - vivo / iQOO device detection and offline catalog lookup.
+# Vivo Storage Cleaner - vivo / iQOO device detection and offline catalog lookup.
 # Sourced by customize.sh and clean.sh. Requires POSIX sh + awk (toybox/busybox).
 
 vsc_lower() {

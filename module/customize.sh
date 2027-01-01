@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# OriginOS Storage Cleaner - KernelSU / Magisk installer
+# Vivo Storage Cleaner - KernelSU / Magisk installer
 # Pure script module: no system files are mounted or modified.
 
 command -v ui_print >/dev/null 2>&1 || ui_print() { echo "$1"; }
@@ -32,7 +32,7 @@ VSC_SELF_DIR="$MODDIR"
 vsc_device_init
 
 ui_print "=============================================================="
-ui_print " OriginOS Storage Cleaner v1.0.0"
+ui_print " Vivo Storage Cleaner v2.0.0"
 ui_print " Universal safe cleaner for vivo / iQOO devices"
 ui_print " Device catalog: $VSC_DB_TOTAL models (offline vivoota snapshot)"
 ui_print "=============================================================="
@@ -90,12 +90,13 @@ ui_print "    * Optional dalvik-cache wipe, stale MediaStore trash (default >30 
 ui_print "      and stale shell bugreports, all off by default"
 ui_print "- Auto mode: after boot + periodic checks, 72h interval, battery guard,"
 ui_print "  charging-only guard, Wi-Fi-only guard, quiet-hours window, battery-temp"
-ui_print "  guard, screen-off-only guard, optional low-space trigger, auto-skip"
-ui_print "  categories, summary notification and stale-safe cleanup lock;"
+ui_print "  guard, screen-off-only guard, optional low-space trigger with cooldown,"
+ui_print "  auto-skip categories, summary notification and stale-safe cleanup lock;"
 ui_print "  skips trash by default."
 ui_print "- Action button: cleans now (including trash) and prints a size report."
 ui_print "- CLI: --dry-run | --info | --status | --history | --log | --top-caches"
-ui_print "       --stats | --clear-history | --doctor | --json | --only=LIST | --skip=LIST"
+ui_print "       --stats | --clear-history | --doctor | --auto-check | --why-auto"
+ui_print "       --support-bundle | --json | --only=LIST | --skip=LIST"
 ui_print "       --get-config | --set-config K=V | --reset-config"
 ui_print "       --export-config | --import-config FILE|-"
 ui_print "- Not touched: app data/files, Android/obb, media outside trash,"

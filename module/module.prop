@@ -1,7 +1,7 @@
 id=vivo_storage_cleaner
-name=OriginOS Storage Cleaner
-version=v1.0.0
-versionCode=100
+name=Vivo Storage Cleaner
+version=v2.0.0
+versionCode=200
 author=Void
 description=Universal vivo/iQOO storage cleaner with multilingual KernelSU WebUI (EN/ZH/RU/VI) and a 667-device offline catalog. Empties Vivo trash bins, trims caches across all users (incl. app clone 999), clears logs, thumbnails, recents, stale OTA/install leftovers; configurable retention and history/log caps, low-space trigger, charging/Wi-Fi/quiet-hours/battery-temperature/screen-off auto guards, auto notify, cleanup lock, auto skip list, cache inspector, cleanup statistics, diagnostics (--doctor), log export, per-category clean, config backup/restore, WebUI history export. Optional dalvik, MediaStore trash and shell bugreports. Rejects non-vivo devices.
 actionIcon=icon/action.png

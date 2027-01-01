@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# OriginOS Storage Cleaner - KernelSU Action button: run cleanup now and show report.
+# Vivo Storage Cleaner - KernelSU Action button: run cleanup now and show report.
 
 MODDIR="${0%/*}"
 case "$MODDIR" in
@@ -8,7 +8,7 @@ esac
 [ -f "$MODDIR/clean.sh" ] || MODDIR="/data/adb/modules/vivo_storage_cleaner"
 
 if [ ! -f "$MODDIR/clean.sh" ]; then
-  echo "! clean.sh not found. Reinstall the OriginOS Storage Cleaner module."
+  echo "! clean.sh not found. Reinstall the Vivo Storage Cleaner module."
   exit 1
 fi
 

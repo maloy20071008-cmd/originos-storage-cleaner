@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# OriginOS Storage Cleaner - cleanup engine (vivo / iQOO universal)
+# Vivo Storage Cleaner - cleanup engine (vivo / iQOO universal)
 #
 # Usage:
 #   clean.sh --action     Manual cleanup (KernelSU Action button), always runs
@@ -15,10 +15,14 @@
 #   clean.sh --get-config | --set-config K=V ... | --reset-config
 #   clean.sh --export-config | --import-config FILE|-
 #   clean.sh --doctor     Check device, module files, paths and automation guards
+#   clean.sh --auto-check | --why-auto
+#                         Read-only explanation of whether auto cleanup would run
+#   clean.sh --support-bundle
+#                         Read-only diagnostics bundle (text or JSON)
 #   clean.sh --version    Show module version
 #   clean.sh --help       Show usage
 
-VERSION="1.0.0"
+VERSION="2.0.0"
 MODE="action"
 DRY_RUN=0
 DO_INFO=0
@@ -32,6 +36,8 @@ DO_STATS=0
 STATS_N=200
 DO_CLEAR_HISTORY=0
 DO_DOCTOR=0
+DO_AUTO_CHECK=0
+DO_SUPPORT_BUNDLE=0
 HISTORY_N=20
 LOG_N=60
 DO_GET_CONFIG=0
@@ -49,7 +55,7 @@ CAT_KEYS="trash logs external thumbs media recents ota stale internal dalvik tra
 
 usage() {
   cat <<'EOF'
-OriginOS Storage Cleaner - safe storage cleanup for vivo / iQOO devices
+Vivo Storage Cleaner - safe storage cleanup for vivo / iQOO devices
 
 Usage:
   clean.sh [--action|--auto] [--dry-run|--scan] [--only=LIST] [--skip=LIST]
@@ -58,12 +64,16 @@ Usage:
   clean.sh --get-config | --set-config KEY=VALUE ... | --reset-config
   clean.sh --export-config | --import-config FILE|-
   clean.sh --doctor
+  clean.sh --auto-check | --why-auto
+  clean.sh --support-bundle
   clean.sh --version | --help
 
 Modes:
   --action   Clean now (KernelSU Action button default). Ignores auto interval.
   --auto     Run only when AUTO_ON_BOOT=1, interval elapsed and battery is OK.
              AUTO_LOW_SPACE_MB lets a check run early when free space is low.
+             AUTO_LOW_SPACE_BACKOFF_HOURS suppresses repeated early low-space
+             triggers for that many hours after a low-space auto run.
              Skips recycle bins unless AUTO_CLEAN_RECYCLE_BIN=1 and honors
              AUTO_SKIP_CATEGORIES. AUTO_REQUIRE_CHARGING=1 defers unless charging.
              AUTO_ONLY_ON_WIFI=1 defers unless Wi-Fi is connected (fail-open).
@@ -72,6 +82,13 @@ Modes:
              defers unless the screen is off (fail-open). AUTO_NOTIFY=1 posts a
              notification after an auto cleanup. A lock prevents overlapping runs.
   --dry-run  Read-only scan; prints potential reclaimable space, deletes nothing.
+  Logs note  With LOG_RETENTION_HOURS=0 the log directories are wiped, except
+             tombstones: /data/tombstones only loses regular files older than
+             STALE_RETENTION_HOURS (default 24h), and at most 32 newest regular
+             tombstone files are kept (older extras are deleted oldest-first).
+             With LOG_RETENTION_HOURS>0, both logs and tombstones older than
+             that many hours are removed; the 32-file tombstone cap still
+             applies. Fresh tombstones and the directory itself are kept.
   --info     Detected device details and matching entry from bundled catalog.
   --status   Current switches, last run, recent history and auto log info.
   --history  Show the last N cleanup history entries (default 20, max 2000).
@@ -83,6 +100,12 @@ Modes:
   --clear-history  Delete recorded cleanup history (keeps log, stamp, config).
   --doctor   Read-only diagnostics: root, device, module files, commands,
              storage, config, battery, Wi-Fi and quiet-hours guards.
+  --auto-check | --why-auto
+             Read-only explanation of whether an automatic cleanup would run
+             now: decision, reason, trigger, guards and next eligible time.
+  --support-bundle
+             Read-only diagnostics bundle: version, device, status, config,
+             auto-check, doctor result, recent history and auto log tail.
 
 Options:
   --only=LIST   Restrict the run/scan to these categories (comma-separated).
@@ -93,7 +116,8 @@ Options:
                 the set of enabled categories, --skip removes categories.
   --json        Machine-readable JSON for --info, --status, --dry-run,
                 --history, --log, --top-caches, --stats, --clear-history,
-                --get-config, --export-config, --import-config and --doctor.
+                --get-config, --export-config, --import-config, --doctor,
+                --auto-check/--why-auto and --support-bundle.
   --get-config  Print effective configuration as KEY=VALUE lines (or JSON).
   --set-config  Validate and save one KEY=VALUE pair (repeatable).
   --reset-config  Rewrite the config file from the bundled defaults.
@@ -129,6 +153,8 @@ while [ "$#" -gt 0 ]; do
     --stats=*) DO_STATS=1; STATS_N="${1#*=}"; shift ;;
     --clear-history) DO_CLEAR_HISTORY=1; shift ;;
     --doctor) DO_DOCTOR=1; shift ;;
+    --auto-check|--why-auto) DO_AUTO_CHECK=1; shift ;;
+    --support-bundle) DO_SUPPORT_BUNDLE=1; shift ;;
     --only)
       [ "$#" -ge 2 ] || arg_error "Option --only needs a category list"
       ONLY_SET=1
@@ -164,7 +190,7 @@ while [ "$#" -gt 0 ]; do
 "
       shift 2
       ;;
-    --version|-V) echo "OriginOS Storage Cleaner $VERSION"; exit 0 ;;
+    --version|-V) echo "Vivo Storage Cleaner $VERSION"; exit 0 ;;
     --help|-h) usage; exit 0 ;;
     *)
       echo "Unknown option: $1" >&2
@@ -191,8 +217,8 @@ case "$STATS_N" in
 esac
 [ "$STATS_N" -ge 1 ] && [ "$STATS_N" -le 200 ] || arg_error "--stats needs a number between 1 and 200"
 
-if [ "$JSON_OUT" = 1 ] && [ "$DO_INFO" = 0 ] && [ "$DO_STATUS" = 0 ] && [ "$DO_HISTORY" = 0 ] && [ "$DO_LOG" = 0 ] && [ "$DO_TOP_CACHES" = 0 ] && [ "$DO_STATS" = 0 ] && [ "$DO_CLEAR_HISTORY" = 0 ] && [ "$DO_GET_CONFIG" = 0 ] && [ "$DO_EXPORT_CONFIG" = 0 ] && [ "$DO_IMPORT_CONFIG" = 0 ] && [ "$DO_DOCTOR" = 0 ] && [ "$DRY_RUN" = 0 ]; then
-  arg_error "--json requires --info, --status, --dry-run, --history, --log, --top-caches, --stats, --clear-history, --get-config, --export-config, --import-config or --doctor"
+if [ "$JSON_OUT" = 1 ] && [ "$DO_INFO" = 0 ] && [ "$DO_STATUS" = 0 ] && [ "$DO_HISTORY" = 0 ] && [ "$DO_LOG" = 0 ] && [ "$DO_TOP_CACHES" = 0 ] && [ "$DO_STATS" = 0 ] && [ "$DO_CLEAR_HISTORY" = 0 ] && [ "$DO_GET_CONFIG" = 0 ] && [ "$DO_EXPORT_CONFIG" = 0 ] && [ "$DO_IMPORT_CONFIG" = 0 ] && [ "$DO_DOCTOR" = 0 ] && [ "$DO_AUTO_CHECK" = 0 ] && [ "$DO_SUPPORT_BUNDLE" = 0 ] && [ "$DRY_RUN" = 0 ]; then
+  arg_error "--json requires --info, --status, --dry-run, --history, --log, --top-caches, --stats, --clear-history, --get-config, --export-config, --import-config, --doctor, --auto-check or --support-bundle"
 fi
 
 normalize_cat_list() {
@@ -244,6 +270,7 @@ CONF="${VSC_CONF:-$ROOT/data/adb/vivo_storage_cleaner.conf}"
 CONF_DIR="${CONF%/*}"
 [ "$CONF_DIR" = "$CONF" ] && CONF_DIR="."
 STAMP="$ROOT/data/adb/vivo_storage_cleaner.last"
+LOW_SPACE_STAMP="$ROOT/data/adb/vivo_storage_cleaner.lowspace"
 HISTORY="$ROOT/data/adb/vivo_storage_cleaner.history"
 LOG_FILE="${VSC_LOG_FILE:-$SELF_DIR/clean.log}"
 DEFAULT_CONF="$SELF_DIR/default.conf"
@@ -254,6 +281,7 @@ AUTO_MIN_INTERVAL_HOURS=72
 AUTO_CHECK_INTERVAL_HOURS=6
 AUTO_MIN_BATTERY_PERCENT=15
 AUTO_LOW_SPACE_MB=0
+AUTO_LOW_SPACE_BACKOFF_HOURS=0
 AUTO_REQUIRE_CHARGING=0
 AUTO_ONLY_ON_WIFI=0
 AUTO_QUIET_START=0
@@ -277,6 +305,7 @@ CLEAN_MEDIASTORE_TRASH=0
 CLEAN_SHELL_BUGREPORTS=0
 STALE_RETENTION_HOURS=24
 TRASH_RETENTION_DAYS=30
+LOG_RETENTION_HOURS=0
 HISTORY_MAX_LINES=200
 LOG_MAX_LINES=200
 EXTERNAL_CACHE_SKIP=""
@@ -345,6 +374,11 @@ load_config() {
           AUTO_LOW_SPACE_MB="$_nv"
         fi
         ;;
+      AUTO_LOW_SPACE_BACKOFF_HOURS)
+        if _nv="$(normalize_uint "$c_val")" && [ "$_nv" -le 8760 ]; then
+          AUTO_LOW_SPACE_BACKOFF_HOURS="$_nv"
+        fi
+        ;;
       AUTO_QUIET_START)
         if _nv="$(normalize_uint "$c_val")" && [ "$_nv" -le 23 ]; then
           AUTO_QUIET_START="$_nv"
@@ -368,6 +402,11 @@ load_config() {
       TRASH_RETENTION_DAYS)
         if _nv="$(normalize_uint "$c_val")" && [ "$_nv" -ge 1 ] && [ "$_nv" -le 3650 ]; then
           TRASH_RETENTION_DAYS="$_nv"
+        fi
+        ;;
+      LOG_RETENTION_HOURS)
+        if _nv="$(normalize_uint "$c_val")" && [ "$_nv" -le 8760 ]; then
+          LOG_RETENTION_HOURS="$_nv"
         fi
         ;;
       HISTORY_MAX_LINES)
@@ -406,20 +445,25 @@ load_config
 SKIP_LIST="$(printf '%s' "$EXTERNAL_CACHE_SKIP" | tr ',' ' ')"
 STALE_MMIN=$((STALE_RETENTION_HOURS * 60))
 TRASH_MMIN=$((TRASH_RETENTION_DAYS * 1440))
+LOG_RETENTION_MMIN=$((LOG_RETENTION_HOURS * 60))
+TOMBSTONE_RETENTION_HOURS="$LOG_RETENTION_HOURS"
+[ "$TOMBSTONE_RETENTION_HOURS" -gt 0 ] || TOMBSTONE_RETENTION_HOURS="$STALE_RETENTION_HOURS"
+TOMBSTONE_RETENTION_MMIN=$((TOMBSTONE_RETENTION_HOURS * 60))
+TOMBSTONE_MAX=32
 RUN_TRIGGER="manual"
 LOW_SPACE_TRIGGERED=0
 
 if [ "$(id -u 2>/dev/null)" != "0" ]; then
   # --doctor is read-only diagnostics and reports a failed root check itself;
   # every other mode (including config/history mutations) still requires root.
-  if [ "$DO_DOCTOR" != 1 ] || [ "$DO_SET_CONFIG" = 1 ] || [ "$DO_RESET_CONFIG" = 1 ] || [ "$DO_IMPORT_CONFIG" = 1 ] || [ "$DO_CLEAR_HISTORY" = 1 ]; then
-    echo "! OriginOS Storage Cleaner must run as root."
+  if { [ "$DO_DOCTOR" != 1 ] && [ "$DO_AUTO_CHECK" != 1 ] && [ "$DO_SUPPORT_BUNDLE" != 1 ]; } || [ "$DO_SET_CONFIG" = 1 ] || [ "$DO_RESET_CONFIG" = 1 ] || [ "$DO_IMPORT_CONFIG" = 1 ] || [ "$DO_CLEAR_HISTORY" = 1 ]; then
+    echo "! Vivo Storage Cleaner must run as root."
     exit 1
   fi
 fi
 
 if [ ! -f "$SELF_DIR/device.sh" ]; then
-  echo "! device.sh is missing; reinstall the OriginOS Storage Cleaner module."
+  echo "! device.sh is missing; reinstall the Vivo Storage Cleaner module."
   exit 1
 fi
 . "$SELF_DIR/device.sh"
@@ -427,7 +471,7 @@ vsc_device_init
 
 # This module is intentionally limited to vivo / iQOO devices.
 if [ "$VSC_IS_VIVO" != 1 ]; then
-  echo "! OriginOS Storage Cleaner supports only vivo / iQOO devices."
+  echo "! Vivo Storage Cleaner supports only vivo / iQOO devices."
   echo "  Detected: brand='${VSC_DEV_BRAND:-unknown}' model='${VSC_DEV_MODEL:-unknown}'"
   exit 1
 fi
@@ -581,12 +625,12 @@ notify_auto() {
   if [ -n "$ROOT" ]; then
     # Fixture mode never posts a real notification.
     if [ -n "$VSC_TEST_NOTIFY_LOG" ]; then
-      printf 'title=%s|tag=%s|msg=%s\n' "OriginOS Storage Cleaner" "vivo_storage_cleaner_auto" "$_na_msg" >> "$VSC_TEST_NOTIFY_LOG" 2>/dev/null
+      printf 'title=%s|tag=%s|msg=%s\n' "Vivo Storage Cleaner" "vivo_storage_cleaner_auto" "$_na_msg" >> "$VSC_TEST_NOTIFY_LOG" 2>/dev/null
     fi
     return 0
   fi
   command -v cmd >/dev/null 2>&1 || return 0
-  cmd notification post -S bigtext -t "OriginOS Storage Cleaner" vivo_storage_cleaner_auto "$_na_msg" >/dev/null 2>&1 || true
+  cmd notification post -S bigtext -t "Vivo Storage Cleaner" vivo_storage_cleaner_auto "$_na_msg" >/dev/null 2>&1 || true
   return 0
 }
 
@@ -781,6 +825,336 @@ quiet_hours_state() {
   fi
 }
 
+low_space_last_epoch() {
+  _lsle="$(cat "$LOW_SPACE_STAMP" 2>/dev/null)"
+  case "$_lsle" in ''|*[!0-9]*) _lsle=0 ;; esac
+  printf '%s' "$_lsle"
+}
+
+epoch_human() {
+  if [ "${1:-0}" -gt 0 ]; then
+    date -d "@$1" '+%F %T' 2>/dev/null || printf '%s' "$1"
+  else
+    printf 'never'
+  fi
+}
+
+lock_active_info() {
+  # Read-only lock inspection: sets LOCK_INFO_ACTIVE/PID/MODE.
+  LOCK_INFO_ACTIVE=0
+  LOCK_INFO_PID=""
+  LOCK_INFO_MODE=""
+  [ -f "$LOCK_FILE" ] || return 0
+  _lai_line="$(cat "$LOCK_FILE" 2>/dev/null | tr -d '\r' | sed -n '1p')"
+  _lai_pid="${_lai_line%% *}"
+  _lai_mode=""
+  case "$_lai_line" in *' '*) _lai_mode="${_lai_line#* }" ;; esac
+  case "$_lai_pid" in ''|*[!0-9]*) return 0 ;; esac
+  if kill -0 "$_lai_pid" 2>/dev/null; then
+    LOCK_INFO_ACTIVE=1
+    LOCK_INFO_PID="$_lai_pid"
+    LOCK_INFO_MODE="$_lai_mode"
+  fi
+  return 0
+}
+
+auto_evaluate() {
+  # Read-only evaluation of whether an automatic cleanup would run right now.
+  # Populates AE_* globals used by --auto mode, --auto-check/--why-auto,
+  # --doctor and --support-bundle. Never writes any file.
+  AE_NOW="$(date +%s 2>/dev/null)"
+  case "$AE_NOW" in ''|*[!0-9]*) AE_NOW=0 ;; esac
+  AE_LAST="$(cat "$STAMP" 2>/dev/null)"
+  case "$AE_LAST" in ''|*[!0-9]*) AE_LAST=0 ;; esac
+  AE_LOW_LAST="$(low_space_last_epoch)"
+  set -- $(df_stats)
+  AE_DF_TOTAL="${1:-0}"
+  AE_DF_FREE="${3:-0}"
+  case "$AE_DF_TOTAL" in ''|*[!0-9]*) AE_DF_TOTAL=0 ;; esac
+  case "$AE_DF_FREE" in ''|*[!0-9]*) AE_DF_FREE=0 ;; esac
+
+  AE_LOW_DUE=0
+  if [ "$AUTO_LOW_SPACE_MB" -gt 0 ] && [ "$AE_DF_TOTAL" -gt 0 ] \
+     && [ "$AE_DF_FREE" -lt $((AUTO_LOW_SPACE_MB * 1024)) ]; then
+    AE_LOW_DUE=1
+  fi
+  AE_BACKOFF_UNTIL=0
+  AE_BACKOFF_REMAINING=0
+  AE_BACKOFF_ACTIVE=0
+  if [ "$AE_LOW_LAST" -gt 0 ] && [ "$AUTO_LOW_SPACE_BACKOFF_HOURS" -gt 0 ]; then
+    AE_BACKOFF_UNTIL=$((AE_LOW_LAST + AUTO_LOW_SPACE_BACKOFF_HOURS * 3600))
+    if [ "$AE_NOW" -lt "$AE_BACKOFF_UNTIL" ]; then
+      AE_BACKOFF_ACTIVE=1
+      AE_BACKOFF_REMAINING=$((AE_BACKOFF_UNTIL - AE_NOW))
+    fi
+  fi
+  AE_INTERVAL_SECONDS=$((AUTO_MIN_INTERVAL_HOURS * 3600))
+  AE_INTERVAL_NEXT=0
+  if [ "$AUTO_MIN_INTERVAL_HOURS" -gt 0 ] && [ "$AE_LAST" -gt 0 ]; then
+    AE_INTERVAL_NEXT=$((AE_LAST + AE_INTERVAL_SECONDS))
+  fi
+  AE_INTERVAL_OK=1
+  if [ "$AUTO_MIN_INTERVAL_HOURS" -gt 0 ] && [ "$AE_LAST" -gt 0 ]; then
+    AE_ELAPSED=$((AE_NOW - AE_LAST))
+    if [ "$AE_ELAPSED" -ge 0 ] && [ "$AE_ELAPSED" -lt "$AE_INTERVAL_SECONDS" ]; then
+      AE_INTERVAL_OK=0
+    fi
+  fi
+
+  # Guards are always evaluated so explanations show the complete picture.
+  AE_BATT_CAP="$(battery_capacity 2>/dev/null)" || AE_BATT_CAP=""
+  AE_BATT_OK=1
+  if [ "$AUTO_MIN_BATTERY_PERCENT" -gt 0 ] && [ -n "$AE_BATT_CAP" ] \
+     && [ "$AE_BATT_CAP" -lt "$AUTO_MIN_BATTERY_PERCENT" ]; then
+    AE_BATT_OK=0
+  fi
+  if battery_charging; then AE_CHARGING=1; else AE_CHARGING=0; fi
+  AE_CHARGING_OK=1
+  if is_on "$AUTO_REQUIRE_CHARGING" && [ "$AE_CHARGING" != 1 ]; then
+    AE_CHARGING_OK=0
+  fi
+  AE_WIFI="$(wifi_state)"
+  AE_WIFI_OK=1
+  if is_on "$AUTO_ONLY_ON_WIFI" && [ "$AE_WIFI" = "disconnected" ]; then
+    AE_WIFI_OK=0
+  fi
+  AE_HOUR="$(current_hour 2>/dev/null)" || AE_HOUR=""
+  AE_QUIET="$(quiet_hours_state)"
+  AE_QUIET_OK=1
+  if [ "$AE_QUIET" = "deferred" ]; then
+    AE_QUIET_OK=0
+  fi
+  AE_TEMP="$(battery_temp_tenths 2>/dev/null)" || AE_TEMP=""
+  AE_TEMP_OK=1
+  if [ "$AUTO_MAX_BATTERY_TEMP_C" -gt 0 ] && [ -n "$AE_TEMP" ] \
+     && [ "$AE_TEMP" -gt $((AUTO_MAX_BATTERY_TEMP_C * 10)) ]; then
+    AE_TEMP_OK=0
+  fi
+  AE_SCREEN="$(screen_state)"
+  AE_SCREEN_OK=1
+  if is_on "$AUTO_SCREEN_OFF_ONLY" && [ "$AE_SCREEN" = "on" ]; then
+    AE_SCREEN_OK=0
+  fi
+  lock_active_info
+  AE_LOCK_ACTIVE="$LOCK_INFO_ACTIVE"
+  AE_LOCK_PID="$LOCK_INFO_PID"
+  AE_LOCK_MODE="$LOCK_INFO_MODE"
+  AE_LOCK_OK=1
+  [ "$AE_LOCK_ACTIVE" = 1 ] && AE_LOCK_OK=0
+
+  AE_SHOULD_RUN=0
+  AE_REASON=""
+  AE_TRIGGER="interval"
+  AE_BLOCKED_BY=""
+  AE_NEXT_EPOCH=0
+  AE_NEXT_SECONDS=0
+
+  if ! is_on "$AUTO_ON_BOOT"; then
+    AE_REASON="auto_disabled"
+    AE_TRIGGER="none"
+  elif [ "$AE_LOW_DUE" = 1 ] && [ "$AE_BACKOFF_ACTIVE" = 0 ]; then
+    AE_TRIGGER="low_space"
+  elif [ "$AE_INTERVAL_OK" = 0 ]; then
+    AE_TRIGGER="interval"
+    if [ "$AE_LOW_DUE" = 1 ] && [ "$AE_BACKOFF_ACTIVE" = 1 ]; then
+      AE_REASON="low_space_backoff"
+    else
+      AE_REASON="interval_not_elapsed"
+    fi
+  else
+    AE_TRIGGER="interval"
+  fi
+
+  if [ -z "$AE_REASON" ]; then
+    if [ "$AE_BATT_OK" != 1 ]; then
+      AE_REASON="battery_low"
+      AE_BLOCKED_BY="battery"
+    elif [ "$AE_CHARGING_OK" != 1 ]; then
+      AE_REASON="not_charging"
+      AE_BLOCKED_BY="charging"
+    elif [ "$AE_WIFI_OK" != 1 ]; then
+      AE_REASON="wifi_disconnected"
+      AE_BLOCKED_BY="wifi"
+    elif [ "$AE_QUIET_OK" != 1 ]; then
+      AE_REASON="quiet_hours"
+      AE_BLOCKED_BY="quiet_hours"
+    elif [ "$AE_TEMP_OK" != 1 ]; then
+      AE_REASON="battery_hot"
+      AE_BLOCKED_BY="battery_temperature"
+    elif [ "$AE_SCREEN_OK" != 1 ]; then
+      AE_REASON="screen_on"
+      AE_BLOCKED_BY="screen"
+    elif [ "$AE_LOCK_OK" != 1 ]; then
+      AE_REASON="locked"
+      AE_BLOCKED_BY="lock"
+    else
+      AE_SHOULD_RUN=1
+      if [ "$AE_TRIGGER" = "low_space" ]; then
+        AE_REASON="low_space"
+      elif [ "$AE_LAST" -eq 0 ]; then
+        AE_REASON="first_run"
+      else
+        AE_REASON="interval_elapsed"
+      fi
+    fi
+  fi
+
+  if [ "$AE_SHOULD_RUN" = 1 ]; then
+    AE_NEXT_EPOCH=$AE_NOW
+    AE_NEXT_SECONDS=0
+  elif [ "$AE_REASON" = "interval_not_elapsed" ]; then
+    AE_NEXT_EPOCH=$AE_INTERVAL_NEXT
+    AE_NEXT_SECONDS=$((AE_INTERVAL_NEXT - AE_NOW))
+  elif [ "$AE_REASON" = "low_space_backoff" ]; then
+    AE_NEXT_EPOCH=$AE_BACKOFF_UNTIL
+    if [ "$AE_INTERVAL_NEXT" -gt 0 ] && [ "$AE_INTERVAL_NEXT" -lt "$AE_NEXT_EPOCH" ]; then
+      AE_NEXT_EPOCH=$AE_INTERVAL_NEXT
+    fi
+    AE_NEXT_SECONDS=$((AE_NEXT_EPOCH - AE_NOW))
+  fi
+  [ "$AE_NEXT_SECONDS" -lt 0 ] && AE_NEXT_SECONDS=0
+  return 0
+}
+
+auto_check_summary() {
+  if [ "$AE_SHOULD_RUN" = 1 ]; then
+    printf 'run now: %s (trigger: %s)' "$AE_REASON" "$AE_TRIGGER"
+  else
+    _acs="skip: $AE_REASON"
+    if [ "$AE_NEXT_EPOCH" -gt 0 ] && [ "$AE_NEXT_SECONDS" -gt 0 ]; then
+      _acs="$_acs (next eligible in $(awk -v s="$AE_NEXT_SECONDS" 'BEGIN { printf "%.2f", s / 3600 }')h)"
+    fi
+    printf '%s' "$_acs"
+  fi
+}
+
+format_auto_check_json() {
+  auto_evaluate
+  _ac_summary="$(auto_check_summary)"
+  _ac_last_h="$(epoch_human "$AE_LAST")"
+  if [ "$AE_LAST" -gt 0 ]; then _ac_last_never=false; else _ac_last_never=true; fi
+  _ac_low_h="$(epoch_human "$AE_LOW_LAST")"
+  if [ "$AE_LOW_LAST" -gt 0 ]; then _ac_low_never=false; else _ac_low_never=true; fi
+  _ac_until_json=null
+  _ac_until_h_json=null
+  if [ "$AE_BACKOFF_UNTIL" -gt 0 ]; then
+    _ac_until_json="$(json_num "$AE_BACKOFF_UNTIL")"
+    _ac_until_h_json="$(json_str "$(epoch_human "$AE_BACKOFF_UNTIL")")"
+  fi
+  _ac_next_epoch_json=null
+  _ac_next_h_json=null
+  _ac_next_sec_json=null
+  _ac_next_hours_json=null
+  if [ "$AE_NEXT_EPOCH" -gt 0 ]; then
+    _ac_next_epoch_json="$(json_num "$AE_NEXT_EPOCH")"
+    _ac_next_sec_json="$(json_num "$AE_NEXT_SECONDS")"
+    _ac_next_hours_json="$(awk -v s="$AE_NEXT_SECONDS" 'BEGIN { printf "%.2f", s / 3600 }')"
+    if [ "$AE_SHOULD_RUN" = 1 ]; then
+      _ac_next_h_json="\"now\""
+    else
+      _ac_next_h_json="$(json_str "$(epoch_human "$AE_NEXT_EPOCH")")"
+    fi
+  fi
+  _ac_batt_json=null
+  [ -n "$AE_BATT_CAP" ] && _ac_batt_json="$(json_num "$AE_BATT_CAP")"
+  _ac_temp_json=null
+  [ -n "$AE_TEMP" ] && _ac_temp_json="$(format_temp_c "$AE_TEMP")"
+  _ac_hour_json=null
+  [ -n "$AE_HOUR" ] && _ac_hour_json="$(json_num "$AE_HOUR")"
+  if [ "$AE_CHARGING" = 1 ]; then _ac_charging=true; else _ac_charging=false; fi
+  if [ "$AE_LOCK_ACTIVE" = 1 ]; then _ac_locked=true; else _ac_locked=false; fi
+  _ac_auto_enabled=false
+  is_on "$AUTO_ON_BOOT" && _ac_auto_enabled=true
+  _ac_run_json=false
+  [ "$AE_SHOULD_RUN" = 1 ] && _ac_run_json=true
+  if [ "$_ac_run_json" = true ]; then _ac_decision='"run"'; else _ac_decision='"skip"'; fi
+  printf '{"ok":true,"version":%s,"should_run":%s,"decision":%s,"reason":%s,"trigger":%s,"blocked_by":%s,"summary":%s,"now":%s,"auto_enabled":%s,"interval_hours":%s,"check_interval_hours":%s,"last_run":{"epoch":%s,"human":%s,"never":%s},"low_space":{"threshold_mb":%s,"free_kb":%s,"free_human":%s,"due":%s,"backoff_hours":%s,"backoff_active":%s,"last_epoch":%s,"last_human":%s,"last_never":%s,"backoff_until_epoch":%s,"backoff_until_human":%s,"backoff_remaining_seconds":%s},"next_eligible":{"epoch":%s,"human":%s,"seconds":%s,"hours":%s},"guards":{"battery":{"ok":%s,"percent":%s,"min_percent":%s},"charging":{"ok":%s,"required":%s,"charging":%s},"wifi":{"ok":%s,"required":%s,"state":%s},"quiet_hours":{"ok":%s,"state":%s,"start":%s,"end":%s,"hour":%s},"battery_temperature":{"ok":%s,"temp_c":%s,"max_c":%s},"screen":{"ok":%s,"required":%s,"state":%s},"lock":{"ok":%s,"locked":%s,"pid":%s,"mode":%s}}}' \
+    "$(json_str "$VERSION")" \
+    "$_ac_run_json" \
+    "$_ac_decision" \
+    "$(json_str "$AE_REASON")" \
+    "$(json_str "$AE_TRIGGER")" \
+    "$(json_str "$AE_BLOCKED_BY")" \
+    "$(json_str "$_ac_summary")" \
+    "$(json_num "$AE_NOW")" \
+    "$_ac_auto_enabled" \
+    "$(json_num "$AUTO_MIN_INTERVAL_HOURS")" \
+    "$(json_num "$AUTO_CHECK_INTERVAL_HOURS")" \
+    "$(json_num "$AE_LAST")" \
+    "$(json_str "$_ac_last_h")" \
+    "$_ac_last_never" \
+    "$(json_num "$AUTO_LOW_SPACE_MB")" \
+    "$(json_num "$AE_DF_FREE")" \
+    "$(json_str "$(human_kb "$AE_DF_FREE")")" \
+    "$( [ "$AE_LOW_DUE" = 1 ] && echo true || echo false )" \
+    "$(json_num "$AUTO_LOW_SPACE_BACKOFF_HOURS")" \
+    "$( [ "$AE_BACKOFF_ACTIVE" = 1 ] && echo true || echo false )" \
+    "$(json_num "$AE_LOW_LAST")" \
+    "$(json_str "$_ac_low_h")" \
+    "$_ac_low_never" \
+    "$_ac_until_json" \
+    "$_ac_until_h_json" \
+    "$(json_num "$AE_BACKOFF_REMAINING")" \
+    "$_ac_next_epoch_json" \
+    "$_ac_next_h_json" \
+    "$_ac_next_sec_json" \
+    "$_ac_next_hours_json" \
+    "$( [ "$AE_BATT_OK" = 1 ] && echo true || echo false )" \
+    "$_ac_batt_json" \
+    "$(json_num "$AUTO_MIN_BATTERY_PERCENT")" \
+    "$( [ "$AE_CHARGING_OK" = 1 ] && echo true || echo false )" \
+    "$(json_num "$AUTO_REQUIRE_CHARGING")" \
+    "$_ac_charging" \
+    "$( [ "$AE_WIFI_OK" = 1 ] && echo true || echo false )" \
+    "$(json_num "$AUTO_ONLY_ON_WIFI")" \
+    "$(json_str "$AE_WIFI")" \
+    "$( [ "$AE_QUIET_OK" = 1 ] && echo true || echo false )" \
+    "$(json_str "$AE_QUIET")" \
+    "$(json_num "$AUTO_QUIET_START")" \
+    "$(json_num "$AUTO_QUIET_END")" \
+    "$_ac_hour_json" \
+    "$( [ "$AE_TEMP_OK" = 1 ] && echo true || echo false )" \
+    "$_ac_temp_json" \
+    "$(json_num "$AUTO_MAX_BATTERY_TEMP_C")" \
+    "$( [ "$AE_SCREEN_OK" = 1 ] && echo true || echo false )" \
+    "$(json_num "$AUTO_SCREEN_OFF_ONLY")" \
+    "$(json_str "$AE_SCREEN")" \
+    "$( [ "$AE_LOCK_OK" = 1 ] && echo true || echo false )" \
+    "$_ac_locked" \
+    "$(json_num "${AE_LOCK_PID:-0}")" \
+    "$(json_str "$AE_LOCK_MODE")"
+}
+
+format_auto_check_text() {
+  auto_evaluate
+  _act_last_h="$(epoch_human "$AE_LAST")"
+  _act_low_h="$(epoch_human "$AE_LOW_LAST")"
+  echo "=== Vivo Storage Cleaner v$VERSION - auto check ==="
+  if [ "$AE_SHOULD_RUN" = 1 ]; then
+    echo "Decision    : RUN now ($AE_REASON)"
+  else
+    echo "Decision    : SKIP ($AE_REASON)"
+  fi
+  echo "Trigger     : $AE_TRIGGER"
+  echo "Auto enabled: $AUTO_ON_BOOT (interval=${AUTO_MIN_INTERVAL_HOURS}h check=${AUTO_CHECK_INTERVAL_HOURS}h)"
+  echo "Last run    : $_act_last_h"
+  echo "Low space   : threshold=${AUTO_LOW_SPACE_MB}MB free=$(human_kb "$AE_DF_FREE") due=$( [ "$AE_LOW_DUE" = 1 ] && echo yes || echo no) backoff=${AUTO_LOW_SPACE_BACKOFF_HOURS}h active=$( [ "$AE_BACKOFF_ACTIVE" = 1 ] && echo yes || echo no) last=$_act_low_h"
+  if [ "$AE_BACKOFF_UNTIL" -gt 0 ]; then
+    echo "              low-space cooldown until $(epoch_human "$AE_BACKOFF_UNTIL") (${AE_BACKOFF_REMAINING}s left)"
+  fi
+  if [ "$AE_NEXT_EPOCH" -gt 0 ]; then
+    if [ "$AE_SHOULD_RUN" = 1 ]; then
+      echo "Next eligible: now"
+    else
+      echo "Next eligible: $(epoch_human "$AE_NEXT_EPOCH") (in $(awk -v s="$AE_NEXT_SECONDS" 'BEGIN { printf "%.2f", s / 3600 }')h)"
+    fi
+  else
+    echo "Next eligible: not scheduled"
+  fi
+  echo "Guards      : battery=$( [ "$AE_BATT_OK" = 1 ] && echo ok || echo blocked)(${AE_BATT_CAP:-?}% min=${AUTO_MIN_BATTERY_PERCENT}%) charging=$( [ "$AE_CHARGING_OK" = 1 ] && echo ok || echo blocked)(required=$AUTO_REQUIRE_CHARGING) wifi=$( [ "$AE_WIFI_OK" = 1 ] && echo ok || echo blocked)(required=$AUTO_ONLY_ON_WIFI,state=$AE_WIFI) quiet=$( [ "$AE_QUIET_OK" = 1 ] && echo ok || echo blocked)(state=$AE_QUIET) temp=$( [ "$AE_TEMP_OK" = 1 ] && echo ok || echo blocked)(max=${AUTO_MAX_BATTERY_TEMP_C}C) screen=$( [ "$AE_SCREEN_OK" = 1 ] && echo ok || echo blocked)(required=$AUTO_SCREEN_OFF_ONLY,state=$AE_SCREEN) lock=$( [ "$AE_LOCK_OK" = 1 ] && echo ok || echo blocked)"
+  echo "Summary     : $(auto_check_summary)"
+}
+
 pkg_skipped() {
   [ -n "$SKIP_LIST" ] || return 1
   for _skip in $SKIP_LIST; do
@@ -835,7 +1209,13 @@ cat_switch_on() {
 cat_label() {
   case "$1" in
     trash) echo "Vivo trash bins" ;;
-    logs) echo "System / vivo / MTK logs" ;;
+    logs)
+      if [ "$LOG_RETENTION_HOURS" -gt 0 ]; then
+        echo "System / vivo / MTK logs (>${LOG_RETENTION_HOURS}h)"
+      else
+        echo "System / vivo / MTK logs"
+      fi
+      ;;
     external) echo "External app caches" ;;
     thumbs) echo "Media thumbnails" ;;
     media) echo "Media transform caches" ;;
@@ -885,6 +1265,11 @@ validate_conf_value() { # key raw -> prints normalized value
       [ "$_vv_n" -le 1048576 ] || return 1
       echo "$_vv_n"
       ;;
+    AUTO_LOW_SPACE_BACKOFF_HOURS)
+      _vv_n="$(normalize_uint "$_vv_val")" || return 1
+      [ "$_vv_n" -le 8760 ] || return 1
+      echo "$_vv_n"
+      ;;
     AUTO_QUIET_START|AUTO_QUIET_END)
       _vv_n="$(normalize_uint "$_vv_val")" || return 1
       [ "$_vv_n" -le 23 ] || return 1
@@ -905,6 +1290,11 @@ validate_conf_value() { # key raw -> prints normalized value
       _vv_n="$(normalize_uint "$_vv_val")" || return 1
       [ "$_vv_n" -ge 1 ] || return 1
       [ "$_vv_n" -le 3650 ] || return 1
+      echo "$_vv_n"
+      ;;
+    LOG_RETENTION_HOURS)
+      _vv_n="$(normalize_uint "$_vv_val")" || return 1
+      [ "$_vv_n" -le 8760 ] || return 1
       echo "$_vv_n"
       ;;
     HISTORY_MAX_LINES|LOG_MAX_LINES)
@@ -1028,13 +1418,14 @@ json_storage_obj() {
     "$(json_str "$(human_kb "$_js_free")")"
 }
 
-json_config_obj() {
-  printf '"config":{"AUTO_ON_BOOT":%s,"AUTO_MIN_INTERVAL_HOURS":%s,"AUTO_CHECK_INTERVAL_HOURS":%s,"AUTO_MIN_BATTERY_PERCENT":%s,"AUTO_LOW_SPACE_MB":%s,"AUTO_REQUIRE_CHARGING":%s,"AUTO_ONLY_ON_WIFI":%s,"AUTO_QUIET_START":%s,"AUTO_QUIET_END":%s,"AUTO_MAX_BATTERY_TEMP_C":%s,"AUTO_SCREEN_OFF_ONLY":%s,"AUTO_NOTIFY":%s,"AUTO_CLEAN_RECYCLE_BIN":%s,"AUTO_SKIP_CATEGORIES":%s,"CLEAN_RECYCLE_BIN":%s,"CLEAN_SYSTEM_LOGS":%s,"TRIM_INTERNAL_CACHES":%s,"CLEAN_EXTERNAL_CACHES":%s,"CLEAN_THUMBNAILS":%s,"CLEAN_MEDIA_CACHES":%s,"CLEAN_RECENTS_SNAPSHOTS":%s,"CLEAN_OTA_LEFTOVERS":%s,"CLEAN_STALE_INSTALLS":%s,"CLEAN_DALVIK_CACHE":%s,"CLEAN_MEDIASTORE_TRASH":%s,"CLEAN_SHELL_BUGREPORTS":%s,"STALE_RETENTION_HOURS":%s,"TRASH_RETENTION_DAYS":%s,"HISTORY_MAX_LINES":%s,"LOG_MAX_LINES":%s,"EXTERNAL_CACHE_SKIP":%s}' \
+json_config_values() {
+  printf '{"AUTO_ON_BOOT":%s,"AUTO_MIN_INTERVAL_HOURS":%s,"AUTO_CHECK_INTERVAL_HOURS":%s,"AUTO_MIN_BATTERY_PERCENT":%s,"AUTO_LOW_SPACE_MB":%s,"AUTO_LOW_SPACE_BACKOFF_HOURS":%s,"AUTO_REQUIRE_CHARGING":%s,"AUTO_ONLY_ON_WIFI":%s,"AUTO_QUIET_START":%s,"AUTO_QUIET_END":%s,"AUTO_MAX_BATTERY_TEMP_C":%s,"AUTO_SCREEN_OFF_ONLY":%s,"AUTO_NOTIFY":%s,"AUTO_CLEAN_RECYCLE_BIN":%s,"AUTO_SKIP_CATEGORIES":%s,"CLEAN_RECYCLE_BIN":%s,"CLEAN_SYSTEM_LOGS":%s,"TRIM_INTERNAL_CACHES":%s,"CLEAN_EXTERNAL_CACHES":%s,"CLEAN_THUMBNAILS":%s,"CLEAN_MEDIA_CACHES":%s,"CLEAN_RECENTS_SNAPSHOTS":%s,"CLEAN_OTA_LEFTOVERS":%s,"CLEAN_STALE_INSTALLS":%s,"CLEAN_DALVIK_CACHE":%s,"CLEAN_MEDIASTORE_TRASH":%s,"CLEAN_SHELL_BUGREPORTS":%s,"STALE_RETENTION_HOURS":%s,"TRASH_RETENTION_DAYS":%s,"LOG_RETENTION_HOURS":%s,"HISTORY_MAX_LINES":%s,"LOG_MAX_LINES":%s,"EXTERNAL_CACHE_SKIP":%s}' \
     "$(json_num "$AUTO_ON_BOOT")" \
     "$(json_num "$AUTO_MIN_INTERVAL_HOURS")" \
     "$(json_num "$AUTO_CHECK_INTERVAL_HOURS")" \
     "$(json_num "$AUTO_MIN_BATTERY_PERCENT")" \
     "$(json_num "$AUTO_LOW_SPACE_MB")" \
+    "$(json_num "$AUTO_LOW_SPACE_BACKOFF_HOURS")" \
     "$(json_num "$AUTO_REQUIRE_CHARGING")" \
     "$(json_num "$AUTO_ONLY_ON_WIFI")" \
     "$(json_num "$AUTO_QUIET_START")" \
@@ -1058,9 +1449,14 @@ json_config_obj() {
     "$(json_num "$CLEAN_SHELL_BUGREPORTS")" \
     "$(json_num "$STALE_RETENTION_HOURS")" \
     "$(json_num "$TRASH_RETENTION_DAYS")" \
+    "$(json_num "$LOG_RETENTION_HOURS")" \
     "$(json_num "$HISTORY_MAX_LINES")" \
     "$(json_num "$LOG_MAX_LINES")" \
     "$(json_str "$EXTERNAL_CACHE_SKIP")"
+}
+
+json_config_obj() {
+  printf '"config":%s' "$(json_config_values)"
 }
 
 # --- config CLI modes ------------------------------------------------------
@@ -1071,6 +1467,7 @@ print_config_lines() {
   printf 'AUTO_CHECK_INTERVAL_HOURS=%s\n' "$AUTO_CHECK_INTERVAL_HOURS"
   printf 'AUTO_MIN_BATTERY_PERCENT=%s\n' "$AUTO_MIN_BATTERY_PERCENT"
   printf 'AUTO_LOW_SPACE_MB=%s\n' "$AUTO_LOW_SPACE_MB"
+  printf 'AUTO_LOW_SPACE_BACKOFF_HOURS=%s\n' "$AUTO_LOW_SPACE_BACKOFF_HOURS"
   printf 'AUTO_REQUIRE_CHARGING=%s\n' "$AUTO_REQUIRE_CHARGING"
   printf 'AUTO_ONLY_ON_WIFI=%s\n' "$AUTO_ONLY_ON_WIFI"
   printf 'AUTO_QUIET_START=%s\n' "$AUTO_QUIET_START"
@@ -1094,6 +1491,7 @@ print_config_lines() {
   printf 'CLEAN_SHELL_BUGREPORTS=%s\n' "$CLEAN_SHELL_BUGREPORTS"
   printf 'STALE_RETENTION_HOURS=%s\n' "$STALE_RETENTION_HOURS"
   printf 'TRASH_RETENTION_DAYS=%s\n' "$TRASH_RETENTION_DAYS"
+  printf 'LOG_RETENTION_HOURS=%s\n' "$LOG_RETENTION_HOURS"
   printf 'HISTORY_MAX_LINES=%s\n' "$HISTORY_MAX_LINES"
   printf 'LOG_MAX_LINES=%s\n' "$LOG_MAX_LINES"
   printf 'EXTERNAL_CACHE_SKIP=%s\n' "$EXTERNAL_CACHE_SKIP"
@@ -1117,7 +1515,7 @@ if [ "$DO_EXPORT_CONFIG" = 1 ]; then
     json_config_obj
     printf '}\n'
   else
-    echo "# OriginOS Storage Cleaner config backup (v$VERSION)"
+    echo "# Vivo Storage Cleaner config backup (v$VERSION)"
     echo "# Import with: clean.sh --import-config <file>"
     print_config_lines
   fi
@@ -1126,7 +1524,7 @@ fi
 
 if [ "$DO_RESET_CONFIG" = 1 ]; then
   if [ ! -f "$DEFAULT_CONF" ]; then
-    echo "! default.conf is missing; reinstall the OriginOS Storage Cleaner module." >&2
+    echo "! default.conf is missing; reinstall the Vivo Storage Cleaner module." >&2
     exit 1
   fi
   mkdir -p "$CONF_DIR" 2>/dev/null
@@ -1221,7 +1619,7 @@ if [ "$DO_SET_CONFIG" = 1 ] || [ "$DO_IMPORT_CONFIG" = 1 ]; then
     _ck="${_pair%%=*}"
     _cv="${_pair#*=}"
     case "$_ck" in
-      AUTO_ON_BOOT|AUTO_MIN_INTERVAL_HOURS|AUTO_CHECK_INTERVAL_HOURS|AUTO_MIN_BATTERY_PERCENT|AUTO_LOW_SPACE_MB|AUTO_REQUIRE_CHARGING|AUTO_ONLY_ON_WIFI|AUTO_QUIET_START|AUTO_QUIET_END|AUTO_MAX_BATTERY_TEMP_C|AUTO_SCREEN_OFF_ONLY|AUTO_NOTIFY|AUTO_CLEAN_RECYCLE_BIN|AUTO_SKIP_CATEGORIES|CLEAN_RECYCLE_BIN|CLEAN_SYSTEM_LOGS|TRIM_INTERNAL_CACHES|CLEAN_EXTERNAL_CACHES|CLEAN_THUMBNAILS|CLEAN_MEDIA_CACHES|CLEAN_RECENTS_SNAPSHOTS|CLEAN_OTA_LEFTOVERS|CLEAN_STALE_INSTALLS|CLEAN_DALVIK_CACHE|CLEAN_MEDIASTORE_TRASH|CLEAN_SHELL_BUGREPORTS|STALE_RETENTION_HOURS|TRASH_RETENTION_DAYS|HISTORY_MAX_LINES|LOG_MAX_LINES|EXTERNAL_CACHE_SKIP)
+      AUTO_ON_BOOT|AUTO_MIN_INTERVAL_HOURS|AUTO_CHECK_INTERVAL_HOURS|AUTO_MIN_BATTERY_PERCENT|AUTO_LOW_SPACE_MB|AUTO_LOW_SPACE_BACKOFF_HOURS|AUTO_REQUIRE_CHARGING|AUTO_ONLY_ON_WIFI|AUTO_QUIET_START|AUTO_QUIET_END|AUTO_MAX_BATTERY_TEMP_C|AUTO_SCREEN_OFF_ONLY|AUTO_NOTIFY|AUTO_CLEAN_RECYCLE_BIN|AUTO_SKIP_CATEGORIES|CLEAN_RECYCLE_BIN|CLEAN_SYSTEM_LOGS|TRIM_INTERNAL_CACHES|CLEAN_EXTERNAL_CACHES|CLEAN_THUMBNAILS|CLEAN_MEDIA_CACHES|CLEAN_RECENTS_SNAPSHOTS|CLEAN_OTA_LEFTOVERS|CLEAN_STALE_INSTALLS|CLEAN_DALVIK_CACHE|CLEAN_MEDIASTORE_TRASH|CLEAN_SHELL_BUGREPORTS|STALE_RETENTION_HOURS|TRASH_RETENTION_DAYS|LOG_RETENTION_HOURS|HISTORY_MAX_LINES|LOG_MAX_LINES|EXTERNAL_CACHE_SKIP)
         ;;
       *)
         IFS="$_old_ifs"
@@ -1357,7 +1755,8 @@ for _md in $MEDIA_BASES; do
   CACHE_BASES="$CACHE_BASES${CACHE_BASES:+ }$_md/Android/data $_md/Android/media"
 done
 
-LOG_DIRS="$ROOT/data/log_temp $ROOT/data/logData $ROOT/data/aee_exp $ROOT/data/vlog $ROOT/data/anr $ROOT/data/tombstones $ROOT/data/system/dropbox $ROOT/data/log $ROOT/data/log_wifi_temp $ROOT/data/logIface $ROOT/data/logsystem_tmp $ROOT/data/bbklog $ROOT/data/syslog $ROOT/data/vivodump $ROOT/data/lcm_dump $ROOT/data/debuglogger $ROOT/data/core $ROOT/data/ramdump $ROOT/data/mtklog $ROOT/data/mobilelog $ROOT/data/boottime $ROOT/data/sflog"
+LOG_DIRS="$ROOT/data/log_temp $ROOT/data/logData $ROOT/data/aee_exp $ROOT/data/vlog $ROOT/data/anr $ROOT/data/system/dropbox $ROOT/data/log $ROOT/data/log_wifi_temp $ROOT/data/logIface $ROOT/data/logsystem_tmp $ROOT/data/bbklog $ROOT/data/syslog $ROOT/data/vivodump $ROOT/data/lcm_dump $ROOT/data/debuglogger $ROOT/data/core $ROOT/data/ramdump $ROOT/data/mtklog $ROOT/data/mobilelog $ROOT/data/boottime $ROOT/data/sflog"
+TOMBSTONE_DIR="$ROOT/data/tombstones"
 OTA_DIRS="$ROOT/data/ota_package $ROOT/data/ota"
 STALE_DIRS="$ROOT/data/incremental $ROOT/data/app-staging"
 DALVIK_DIR="$ROOT/data/dalvik-cache"
@@ -1608,7 +2007,7 @@ if [ "$DO_INFO" = 1 ]; then
   exit 0
 fi
 
-if [ "$DO_STATUS" = 1 ]; then
+print_status_report() {
   LAST="$(cat "$STAMP" 2>/dev/null)"
   case "$LAST" in ''|*[!0-9]*) LAST=0 ;; esac
   if [ "$LAST" -gt 0 ]; then
@@ -1617,6 +2016,14 @@ if [ "$DO_STATUS" = 1 ]; then
   else
     LAST_HUMAN="never"
     LAST_NEVER=true
+  fi
+  LOW_LAST="$(low_space_last_epoch)"
+  if [ "$LOW_LAST" -gt 0 ]; then
+    LOW_LAST_HUMAN="$(epoch_human "$LOW_LAST")"
+    LOW_LAST_NEVER=false
+  else
+    LOW_LAST_HUMAN="never"
+    LOW_LAST_NEVER=true
   fi
   if [ "$JSON_OUT" = 1 ]; then
     if [ -f "$LOG_FILE" ]; then
@@ -1643,6 +2050,7 @@ if [ "$DO_STATUS" = 1 ]; then
     printf ','
     json_config_obj
     printf ',"last_run":{"epoch":%s,"human":%s,"never":%s},' "$(json_num "$LAST")" "$(json_str "$LAST_HUMAN")" "$LAST_NEVER"
+    printf '"low_space_last_run":{"epoch":%s,"human":%s,"never":%s},' "$(json_num "$LOW_LAST")" "$(json_str "$LOW_LAST_HUMAN")" "$LOW_LAST_NEVER"
     printf '"log":{"path":%s,"exists":%s,"size_bytes":%s},' "$(json_str "$LOG_FILE")" "$LOG_EXISTS" "$(json_num "$LOG_SIZE")"
     printf '"history":{"path":%s,"count":%s},' "$(json_str "$HISTORY")" "$(json_num "$HIST_COUNT")"
     if [ -n "$CAP" ]; then
@@ -1657,7 +2065,7 @@ if [ "$DO_STATUS" = 1 ]; then
     fi
     printf '"config_path":%s,"module_dir":%s}\n' "$(json_str "$CONF")" "$(json_str "$SELF_DIR")"
   else
-    echo "=== OriginOS Storage Cleaner v$VERSION - status ==="
+    echo "=== Vivo Storage Cleaner v$VERSION - status ==="
     echo "Device      : $(vsc_device_summary) [$(vsc_device_ids)]"
     echo "Firmware    : $(vsc_firmware_summary)"
     echo "Storage     : ${MEDIA_BASES:-none} (free $(human_kb "$(free_kb)"))"
@@ -1666,8 +2074,8 @@ if [ "$DO_STATUS" = 1 ]; then
     echo "              trash=$CLEAN_RECYCLE_BIN logs=$CLEAN_SYSTEM_LOGS internal=$TRIM_INTERNAL_CACHES external=$CLEAN_EXTERNAL_CACHES"
     echo "              thumbs=$CLEAN_THUMBNAILS media=$CLEAN_MEDIA_CACHES recents=$CLEAN_RECENTS_SNAPSHOTS ota=$CLEAN_OTA_LEFTOVERS"
     echo "              stale=$CLEAN_STALE_INSTALLS trashed=$CLEAN_MEDIASTORE_TRASH dalvik=$CLEAN_DALVIK_CACHE bugreports=$CLEAN_SHELL_BUGREPORTS"
-    echo "              low_space=${AUTO_LOW_SPACE_MB}MB auto_skip=${AUTO_SKIP_CATEGORIES:-none}"
-    echo "              retention=stale_${STALE_RETENTION_HOURS}h/trash_${TRASH_RETENTION_DAYS}d history_max=${HISTORY_MAX_LINES} log_max=${LOG_MAX_LINES}"
+    echo "              low_space=${AUTO_LOW_SPACE_MB}MB low_space_backoff=${AUTO_LOW_SPACE_BACKOFF_HOURS}h auto_skip=${AUTO_SKIP_CATEGORIES:-none}"
+    echo "              retention=stale_${STALE_RETENTION_HOURS}h/trash_${TRASH_RETENTION_DAYS}d/logs_${LOG_RETENTION_HOURS}h history_max=${HISTORY_MAX_LINES} log_max=${LOG_MAX_LINES}"
     echo "              charging_guard=$AUTO_REQUIRE_CHARGING wifi_guard=$AUTO_ONLY_ON_WIFI quiet_hours=${AUTO_QUIET_START}-${AUTO_QUIET_END} temp_guard=${AUTO_MAX_BATTERY_TEMP_C}C screen_guard=$AUTO_SCREEN_OFF_ONLY notify=$AUTO_NOTIFY"
     if _bt_txt="$(battery_temp_tenths 2>/dev/null)" && [ -n "$_bt_txt" ]; then
       _bt_cap="$(battery_capacity 2>/dev/null)" || _bt_cap=""
@@ -1680,6 +2088,11 @@ if [ "$DO_STATUS" = 1 ]; then
       echo "Last run    : $LAST_HUMAN (epoch $LAST)"
     else
       echo "Last run    : never"
+    fi
+    if [ "$LOW_LAST" -gt 0 ]; then
+      echo "Low-space   : $LOW_LAST_HUMAN (epoch $LOW_LAST; backoff ${AUTO_LOW_SPACE_BACKOFF_HOURS}h)"
+    else
+      echo "Low-space   : never (backoff ${AUTO_LOW_SPACE_BACKOFF_HOURS}h)"
     fi
     if [ -f "$LOG_FILE" ]; then
       echo "Auto log    : $LOG_FILE ($(wc -c < "$LOG_FILE" 2>/dev/null || echo 0) bytes)"
@@ -1695,6 +2108,10 @@ if [ "$DO_STATUS" = 1 ]; then
       echo "History     : none yet"
     fi
   fi
+}
+
+if [ "$DO_STATUS" = 1 ]; then
+  print_status_report
   exit 0
 fi
 
@@ -1764,7 +2181,7 @@ fi
 
 # --- doctor (read-only diagnostics) ----------------------------------------
 
-if [ "$DO_DOCTOR" = 1 ]; then
+run_doctor_report() {
   DOCTOR_RECORDS=""
   DOCTOR_OK=0
   DOCTOR_WARN=0
@@ -1969,106 +2386,230 @@ if [ "$DO_DOCTOR" = 1 ]; then
     doctor_add ok log "not created yet"
   fi
 
+  if [ "$LOG_RETENTION_HOURS" -gt 0 ]; then
+    doctor_add ok log_retention "LOG_RETENTION_HOURS=$LOG_RETENTION_HOURS (only logs older than ${LOG_RETENTION_HOURS}h are removed)"
+  else
+    doctor_add ok log_retention "LOG_RETENTION_HOURS=0 (full log wipe for cleaned log dirs; tombstones only older than ${STALE_RETENTION_HOURS}h)"
+  fi
+
+  _doctor_lsb_last="$(low_space_last_epoch)"
+  _doctor_lsb_now="$(date +%s 2>/dev/null)"
+  case "$_doctor_lsb_now" in ''|*[!0-9]*) _doctor_lsb_now=0 ;; esac
+  if [ "$AUTO_LOW_SPACE_BACKOFF_HOURS" -le 0 ]; then
+    if [ "$AUTO_LOW_SPACE_MB" -gt 0 ]; then
+      doctor_add ok low_space_backoff "AUTO_LOW_SPACE_BACKOFF_HOURS=0 (low-space early trigger has no backoff)"
+    else
+      doctor_add ok low_space_backoff "AUTO_LOW_SPACE_BACKOFF_HOURS=0 (low-space trigger off)"
+    fi
+  elif [ "$_doctor_lsb_last" -le 0 ]; then
+    doctor_add ok low_space_backoff "AUTO_LOW_SPACE_BACKOFF_HOURS=$AUTO_LOW_SPACE_BACKOFF_HOURS (no low-space run recorded)"
+  else
+    _doctor_lsb_until=$((_doctor_lsb_last + AUTO_LOW_SPACE_BACKOFF_HOURS * 3600))
+    if [ "$_doctor_lsb_now" -lt "$_doctor_lsb_until" ]; then
+      _doctor_lsb_left=$((_doctor_lsb_until - _doctor_lsb_now))
+      doctor_add warn low_space_backoff "AUTO_LOW_SPACE_BACKOFF_HOURS=$AUTO_LOW_SPACE_BACKOFF_HOURS; low-space early trigger cooling down (${_doctor_lsb_left}s left)"
+    else
+      doctor_add ok low_space_backoff "AUTO_LOW_SPACE_BACKOFF_HOURS=$AUTO_LOW_SPACE_BACKOFF_HOURS; cooldown elapsed"
+    fi
+  fi
+
   if [ "$DOCTOR_FAIL" -eq 0 ]; then
     DOCTOR_HEALTHY=true
     DOCTOR_OKJSON=true
+    DOCTOR_RC=0
   else
     DOCTOR_HEALTHY=false
     DOCTOR_OKJSON=false
+    DOCTOR_RC=1
   fi
 
-  if [ "$JSON_OUT" = 1 ]; then
-    printf '{"ok":%s,"version":%s,"healthy":%s,"summary":{"ok":%s,"warn":%s,"fail":%s},"checks":[' \
+  DOCTOR_JSON="$(printf '{"ok":%s,"version":%s,"healthy":%s,"summary":{"ok":%s,"warn":%s,"fail":%s},"checks":[' \
       "$DOCTOR_OKJSON" "$(json_str "$VERSION")" "$DOCTOR_HEALTHY" \
-      "$(json_num "$DOCTOR_OK")" "$(json_num "$DOCTOR_WARN")" "$(json_num "$DOCTOR_FAIL")"
-    _doctor_sep=""
-    while IFS='|' read -r _ds _dn _dd; do
-      [ -n "$_ds" ] || continue
-      printf '%s{"name":%s,"status":%s,"detail":%s}' \
-        "$_doctor_sep" "$(json_str "$_dn")" "$(json_str "$_ds")" "$(json_str "$_dd")"
-      _doctor_sep=","
-    done <<EOF
+      "$(json_num "$DOCTOR_OK")" "$(json_num "$DOCTOR_WARN")" "$(json_num "$DOCTOR_FAIL")")"
+  _doctor_sep=""
+  while IFS='|' read -r _ds _dn _dd; do
+    [ -n "$_ds" ] || continue
+    DOCTOR_JSON="${DOCTOR_JSON}${_doctor_sep}$(printf '{"name":%s,"status":%s,"detail":%s}' \
+      "$(json_str "$_dn")" "$(json_str "$_ds")" "$(json_str "$_dd")")"
+    _doctor_sep=","
+  done <<EOF
 $DOCTOR_RECORDS
 EOF
-    printf ']}\n'
+  DOCTOR_JSON="${DOCTOR_JSON}]}"
+
+  DOCTOR_TEXT="$(printf '=== Vivo Storage Cleaner v%s - doctor ===' "$VERSION")"
+  while IFS='|' read -r _ds _dn _dd; do
+    [ -n "$_ds" ] || continue
+    case "$_ds" in
+      ok) _dtag="[OK]" ;;
+      warn) _dtag="[WARN]" ;;
+      *) _dtag="[FAIL]" ;;
+    esac
+    DOCTOR_TEXT="${DOCTOR_TEXT}
+$(printf '%s %s: %s' "$_dtag" "$_dn" "$_dd")"
+  done <<EOF
+$DOCTOR_RECORDS
+EOF
+  DOCTOR_TEXT="${DOCTOR_TEXT}
+$(printf 'Summary     : ok=%s warn=%s fail=%s' "$DOCTOR_OK" "$DOCTOR_WARN" "$DOCTOR_FAIL")"
+}
+
+if [ "$DO_DOCTOR" = 1 ]; then
+  run_doctor_report
+  if [ "$JSON_OUT" = 1 ]; then
+    printf '%s\n' "$DOCTOR_JSON"
   else
-    echo "=== OriginOS Storage Cleaner v$VERSION - doctor ==="
-    while IFS='|' read -r _ds _dn _dd; do
-      [ -n "$_ds" ] || continue
-      case "$_ds" in
-        ok) _dtag="[OK]" ;;
-        warn) _dtag="[WARN]" ;;
-        *) _dtag="[FAIL]" ;;
-      esac
-      printf '%s %s: %s\n' "$_dtag" "$_dn" "$_dd"
-    done <<EOF
-$DOCTOR_RECORDS
-EOF
-    echo "Summary     : ok=$DOCTOR_OK warn=$DOCTOR_WARN fail=$DOCTOR_FAIL"
+    printf '%s\n' "$DOCTOR_TEXT"
   fi
-  [ "$DOCTOR_FAIL" -eq 0 ] && exit 0
-  exit 1
+  exit "$DOCTOR_RC"
+fi
+
+# --- auto-check / support bundle (read-only) ------------------------------
+
+if [ "$DO_AUTO_CHECK" = 1 ]; then
+  if [ "$JSON_OUT" = 1 ]; then
+    format_auto_check_json
+    printf '\n'
+  else
+    format_auto_check_text
+  fi
+  exit 0
+fi
+
+if [ "$DO_SUPPORT_BUNDLE" = 1 ]; then
+  run_doctor_report
+  if [ "$JSON_OUT" = 1 ]; then
+    _sb_status="$(print_status_report)"
+    _sb_auto="$(format_auto_check_json)"
+    _sb_now="$(date +%s 2>/dev/null)"
+    case "$_sb_now" in ''|*[!0-9]*) _sb_now=0 ;; esac
+    _sb_now_h="$(date '+%F %T' 2>/dev/null)"
+    _sb_hist_count=0
+    if [ -f "$HISTORY" ]; then
+      _sb_hist_count="$(wc -l < "$HISTORY" 2>/dev/null | tr -d ' ')"
+      case "$_sb_hist_count" in ''|*[!0-9]*) _sb_hist_count=0 ;; esac
+    fi
+    if [ -f "$LOG_FILE" ]; then
+      _sb_log_size="$(wc -c < "$LOG_FILE" 2>/dev/null | tr -d ' ')"
+      case "$_sb_log_size" in ''|*[!0-9]*) _sb_log_size=0 ;; esac
+      _sb_log_exists=true
+      _sb_log_content="$(tail -n 40 "$LOG_FILE" 2>/dev/null)"
+    else
+      _sb_log_size=0
+      _sb_log_exists=false
+      _sb_log_content=""
+    fi
+    printf '{"ok":true,"version":%s,"generated":%s,"generated_human":%s,' \
+      "$(json_str "$VERSION")" "$(json_num "$_sb_now")" "$(json_str "$_sb_now_h")"
+    json_device_obj
+    printf ','
+    json_catalog_obj
+    printf ',"device_summary":%s,"firmware":%s,' \
+      "$(json_str "$(vsc_device_summary)")" "$(json_str "$(vsc_firmware_summary)")"
+    json_storage_obj
+    printf ',"status":%s,"config":%s,"auto_check":%s,"doctor":%s,' \
+      "$_sb_status" "$(json_config_values)" "$_sb_auto" "$DOCTOR_JSON"
+    printf '"history":{"path":%s,"count":%s,"lines":[' \
+      "$(json_str "$HISTORY")" "$(json_num "$_sb_hist_count")"
+    if [ -f "$HISTORY" ]; then
+      _sb_hist_content="$(tail -n 20 "$HISTORY" 2>/dev/null)"
+    else
+      _sb_hist_content=""
+    fi
+    _sb_sep=""
+    if [ -n "$_sb_hist_content" ]; then
+      while IFS= read -r _sb_line; do
+        printf '%s%s' "$_sb_sep" "$(json_str "$_sb_line")"
+        _sb_sep=","
+      done <<EOF
+$_sb_hist_content
+EOF
+    fi
+    printf ']},"log":{"path":%s,"exists":%s,"size_bytes":%s,"lines":[' \
+      "$(json_str "$LOG_FILE")" "$_sb_log_exists" "$(json_num "$_sb_log_size")"
+    _sb_sep=""
+    if [ -n "$_sb_log_content" ]; then
+      while IFS= read -r _sb_line; do
+        printf '%s%s' "$_sb_sep" "$(json_str "$_sb_line")"
+        _sb_sep=","
+      done <<EOF
+$_sb_log_content
+EOF
+    fi
+    printf ']}}\n'
+  else
+    _sb_now_h="$(date '+%F %T' 2>/dev/null)"
+    echo "=== Vivo Storage Cleaner v$VERSION - support bundle ==="
+    echo "Generated   : $_sb_now_h"
+    echo "Version     : $VERSION"
+    print_status_report
+    format_auto_check_text
+    printf '%s\n' "$DOCTOR_TEXT"
+    echo "--- config ($CONF) ---"
+    print_config_lines
+    echo "--- recent history (last 20 entries) ---"
+    if [ -f "$HISTORY" ] && [ -s "$HISTORY" ]; then
+      tail -n 20 "$HISTORY" 2>/dev/null
+    else
+      echo "(no history yet)"
+    fi
+    echo "--- auto log tail (last 40 lines) ---"
+    if [ -f "$LOG_FILE" ] && [ -s "$LOG_FILE" ]; then
+      tail -n 40 "$LOG_FILE" 2>/dev/null
+    else
+      echo "(log is empty or does not exist)"
+    fi
+  fi
+  exit 0
 fi
 
 # --- auto-mode gating ------------------------------------------------------
 
 if [ "$MODE" = "auto" ]; then
-  is_on "$AUTO_ON_BOOT" || exit 0
-  NOW="$(date +%s 2>/dev/null)"
-  case "$NOW" in ''|*[!0-9]*) NOW=0 ;; esac
-  LAST="$(cat "$STAMP" 2>/dev/null)"
-  case "$LAST" in ''|*[!0-9]*) LAST=0 ;; esac
-  if low_space_due; then
+  auto_evaluate
+  if [ "$AE_SHOULD_RUN" != 1 ]; then
+    case "$AE_REASON" in
+      battery_low)
+        echo "=== Vivo Storage Cleaner v$VERSION (auto) $(date '+%F %T') ==="
+        echo "[skip] Auto cleanup deferred: battery ${AE_BATT_CAP}% is below AUTO_MIN_BATTERY_PERCENT=${AUTO_MIN_BATTERY_PERCENT}%"
+        exit 0
+        ;;
+      not_charging)
+        echo "=== Vivo Storage Cleaner v$VERSION (auto) $(date '+%F %T') ==="
+        echo "[skip] Auto cleanup deferred: device is not charging (AUTO_REQUIRE_CHARGING=1)"
+        exit 0
+        ;;
+      wifi_disconnected)
+        echo "=== Vivo Storage Cleaner v$VERSION (auto) $(date '+%F %T') ==="
+        echo "[skip] Auto cleanup deferred: Wi-Fi is not connected (AUTO_ONLY_ON_WIFI=1)"
+        exit 0
+        ;;
+      quiet_hours)
+        _AG_HOUR="${AE_HOUR:-?}"
+        echo "=== Vivo Storage Cleaner v$VERSION (auto) $(date '+%F %T') ==="
+        echo "[skip] Auto cleanup deferred: outside quiet hours (AUTO_QUIET_START=$AUTO_QUIET_START, AUTO_QUIET_END=$AUTO_QUIET_END, hour=$_AG_HOUR)"
+        exit 0
+        ;;
+      battery_hot)
+        echo "=== Vivo Storage Cleaner v$VERSION (auto) $(date '+%F %T') ==="
+        echo "[skip] Auto cleanup deferred: battery temperature $(format_temp_c "$AE_TEMP")C is above AUTO_MAX_BATTERY_TEMP_C=${AUTO_MAX_BATTERY_TEMP_C}C"
+        exit 0
+        ;;
+      screen_on)
+        echo "=== Vivo Storage Cleaner v$VERSION (auto) $(date '+%F %T') ==="
+        echo "[skip] Auto cleanup deferred: screen is on (AUTO_SCREEN_OFF_ONLY=1)"
+        exit 0
+        ;;
+      *)
+        exit 0
+        ;;
+    esac
+  fi
+  if [ "$AE_TRIGGER" = "low_space" ]; then
     LOW_SPACE_TRIGGERED=1
     RUN_TRIGGER="low_space"
   else
     RUN_TRIGGER="interval"
-    if [ "$LAST" -gt 0 ] && [ "$AUTO_MIN_INTERVAL_HOURS" -gt 0 ]; then
-      ELAPSED=$((NOW - LAST))
-      if [ "$ELAPSED" -ge 0 ] && [ "$ELAPSED" -lt $((AUTO_MIN_INTERVAL_HOURS * 3600)) ]; then
-        exit 0
-      fi
-    fi
-  fi
-  if [ "$AUTO_MIN_BATTERY_PERCENT" -gt 0 ]; then
-    CAP="$(battery_capacity 2>/dev/null)" || CAP=""
-    if [ -n "$CAP" ] && [ "$CAP" -lt "$AUTO_MIN_BATTERY_PERCENT" ]; then
-      echo "=== OriginOS Storage Cleaner v$VERSION (auto) $(date '+%F %T') ==="
-      echo "[skip] Auto cleanup deferred: battery ${CAP}% is below AUTO_MIN_BATTERY_PERCENT=${AUTO_MIN_BATTERY_PERCENT}%"
-      exit 0
-    fi
-  fi
-  if is_on "$AUTO_REQUIRE_CHARGING" && ! battery_charging; then
-    echo "=== OriginOS Storage Cleaner v$VERSION (auto) $(date '+%F %T') ==="
-    echo "[skip] Auto cleanup deferred: device is not charging (AUTO_REQUIRE_CHARGING=1)"
-    exit 0
-  fi
-  if is_on "$AUTO_ONLY_ON_WIFI" && [ "$(wifi_state)" = "disconnected" ]; then
-    echo "=== OriginOS Storage Cleaner v$VERSION (auto) $(date '+%F %T') ==="
-    echo "[skip] Auto cleanup deferred: Wi-Fi is not connected (AUTO_ONLY_ON_WIFI=1)"
-    exit 0
-  fi
-  if [ "$(quiet_hours_state)" = "deferred" ]; then
-    _AG_HOUR="$(current_hour 2>/dev/null)" || _AG_HOUR="?"
-    echo "=== OriginOS Storage Cleaner v$VERSION (auto) $(date '+%F %T') ==="
-    echo "[skip] Auto cleanup deferred: outside quiet hours (AUTO_QUIET_START=$AUTO_QUIET_START, AUTO_QUIET_END=$AUTO_QUIET_END, hour=$_AG_HOUR)"
-    exit 0
-  fi
-  if [ "$AUTO_MAX_BATTERY_TEMP_C" -gt 0 ]; then
-    _AG_TEMP="$(battery_temp_tenths 2>/dev/null)" || _AG_TEMP=""
-    if [ -n "$_AG_TEMP" ] && [ "$_AG_TEMP" -gt $((AUTO_MAX_BATTERY_TEMP_C * 10)) ]; then
-      echo "=== OriginOS Storage Cleaner v$VERSION (auto) $(date '+%F %T') ==="
-      echo "[skip] Auto cleanup deferred: battery temperature $(format_temp_c "$_AG_TEMP")C is above AUTO_MAX_BATTERY_TEMP_C=${AUTO_MAX_BATTERY_TEMP_C}C"
-      exit 0
-    fi
-  fi
-  if is_on "$AUTO_SCREEN_OFF_ONLY"; then
-    _AG_SCREEN="$(screen_state)"
-    if [ "$_AG_SCREEN" = "on" ]; then
-      echo "=== OriginOS Storage Cleaner v$VERSION (auto) $(date '+%F %T') ==="
-      echo "[skip] Auto cleanup deferred: screen is on (AUTO_SCREEN_OFF_ONLY=1)"
-      exit 0
-    fi
   fi
 fi
 
@@ -2080,7 +2621,7 @@ if [ "$DRY_RUN" != 1 ]; then
       # Another run is already cleaning; defer silently without touching the stamp.
       exit 0
     fi
-    echo "=== OriginOS Storage Cleaner v$VERSION ($MODE) $(date '+%F %T') ==="
+    echo "=== Vivo Storage Cleaner v$VERSION ($MODE) $(date '+%F %T') ==="
     echo "[skip] Another cleanup is already running (pid=${LOCK_BUSY_PID:-?} mode=${LOCK_BUSY_MODE:-?}); try again later"
     exit 0
   fi
@@ -2204,10 +2745,67 @@ clear_recycle_bins() {
   done
 }
 
+tombstone_planned_files() {
+  # Echo the regular tombstone files cleanup would remove: files older than
+  # TOMBSTONE_RETENTION_MMIN plus the oldest files beyond TOMBSTONE_MAX kept
+  # (newest-first by mtime). Never removes directories or fresh kept files.
+  [ -d "$TOMBSTONE_DIR" ] || return 0
+  _tpf_list="$(find "$TOMBSTONE_DIR" -type f -exec ls -1 -t {} + 2>/dev/null)"
+  [ -n "$_tpf_list" ] || return 0
+  _tpf_kept=0
+  while IFS= read -r _tpf; do
+    [ -n "$_tpf" ] || continue
+    if [ -n "$(find "$_tpf" -maxdepth 0 -mmin +"$TOMBSTONE_RETENTION_MMIN" 2>/dev/null)" ]; then
+      printf '%s\n' "$_tpf"
+    elif [ "$_tpf_kept" -lt "$TOMBSTONE_MAX" ]; then
+      _tpf_kept=$((_tpf_kept + 1))
+    else
+      printf '%s\n' "$_tpf"
+    fi
+  done <<EOF
+$_tpf_list
+EOF
+}
+
+tombstone_planned_kb() {
+  _tpk_files="$(tombstone_planned_files)"
+  [ -n "$_tpk_files" ] || { printf '0'; return 0; }
+  _tpk_total=0
+  while IFS= read -r _tf; do
+    [ -n "$_tf" ] || continue
+    _k="$(du -xsk "$_tf" 2>/dev/null | awk '{print $1}')"
+    case "$_k" in ''|*[!0-9]*) _k=0 ;; esac
+    _tpk_total=$((_tpk_total + _k))
+  done <<EOF
+$_tpk_files
+EOF
+  printf '%s' "$_tpk_total"
+}
+
+clear_tombstones() {
+  _tcf_files="$(tombstone_planned_files)"
+  [ -n "$_tcf_files" ] || return 0
+  while IFS= read -r _tf; do
+    [ -n "$_tf" ] || continue
+    rm -f "$_tf" 2>/dev/null
+  done <<EOF
+$_tcf_files
+EOF
+}
+
 clear_logs() {
   for _ld in $LOG_DIRS; do
-    clear_dir "$_ld"
+    [ -d "$_ld" ] || continue
+    if [ "$LOG_RETENTION_HOURS" -gt 0 ]; then
+      # Age-based retention: remove only regular log files older than the window.
+      find "$_ld" -type f -mmin +"$LOG_RETENTION_MMIN" -exec rm -f {} + 2>/dev/null
+    else
+      clear_dir "$_ld"
+    fi
   done
+  # Tombstones are crash diagnostics: never wipe them wholesale; remove only
+  # files older than the retention window and enforce the newest-32 cap.
+  clear_tombstones
 }
 
 clear_external_caches() {
@@ -2337,10 +2935,25 @@ for _td in $TRASH_DIRS; do
 done
 
 LOGS_KB=0
-for _ld in $LOG_DIRS; do
-  _k="$(path_kb "$_ld")"
+if [ "$LOG_RETENTION_HOURS" -gt 0 ]; then
+  # Measure only files that the retention policy would actually remove.
+  for _ld in $LOG_DIRS; do
+    [ -d "$_ld" ] || continue
+    _k="$(find "$_ld" -type f -mmin +"$LOG_RETENTION_MMIN" -exec du -xsk {} + 2>/dev/null | awk '{s+=$1} END {print s+0}')"
+    case "$_k" in ''|*[!0-9]*) _k=0 ;; esac
+    LOGS_KB=$((LOGS_KB + _k))
+  done
+else
+  for _ld in $LOG_DIRS; do
+    _k="$(path_kb "$_ld")"
+    LOGS_KB=$((LOGS_KB + _k))
+  done
+fi
+if [ -d "$TOMBSTONE_DIR" ]; then
+  _k="$(tombstone_planned_kb)"
+  case "$_k" in ''|*[!0-9]*) _k=0 ;; esac
   LOGS_KB=$((LOGS_KB + _k))
-done
+fi
 
 EXT_CACHE_KB="$(ext_cache_kb)"
 THUMBS_KB="$(thumbnails_kb)"
@@ -2389,7 +3002,17 @@ cat_size_kb() {
 # --- machine-readable dry-run (read-only) ----------------------------------
 
 if [ "$DRY_RUN" = 1 ] && [ "$JSON_OUT" = 1 ]; then
-  printf '{"ok":true,"version":%s,"mode":%s,"dry_run":true,"trigger":%s,' "$(json_str "$VERSION")" "$(json_str "$MODE")" "$(json_str "$RUN_TRIGGER")"
+  _dr_now="$(date +%s 2>/dev/null)"
+  case "$_dr_now" in ''|*[!0-9]*) _dr_now=0 ;; esac
+  _dr_low_last="$(low_space_last_epoch)"
+  _dr_backoff_active=false
+  if [ "$_dr_low_last" -gt 0 ] && [ "$AUTO_LOW_SPACE_BACKOFF_HOURS" -gt 0 ]; then
+    if [ "$_dr_now" -lt $((_dr_low_last + AUTO_LOW_SPACE_BACKOFF_HOURS * 3600)) ]; then
+      _dr_backoff_active=true
+    fi
+  fi
+  printf '{"ok":true,"version":%s,"mode":%s,"dry_run":true,"trigger":%s,"low_space_last_epoch":%s,"low_space_backoff_active":%s,' \
+    "$(json_str "$VERSION")" "$(json_str "$MODE")" "$(json_str "$RUN_TRIGGER")" "$(json_num "$_dr_low_last")" "$_dr_backoff_active"
   printf '"device_summary":%s,"firmware":%s,' "$(json_str "$(vsc_device_summary)")" "$(json_str "$(vsc_firmware_summary)")"
   json_device_obj
   printf ','
@@ -2437,7 +3060,7 @@ fi
 
 # --- report header ---------------------------------------------------------
 
-echo "=== OriginOS Storage Cleaner v$VERSION ($MODE) $(date '+%F %T') ==="
+echo "=== Vivo Storage Cleaner v$VERSION ($MODE) $(date '+%F %T') ==="
 echo "Device      : $(vsc_device_summary) [$(vsc_device_ids)]"
 echo "Firmware    : $(vsc_firmware_summary)"
 echo "Storage     : ${MEDIA_BASES:-none}"
@@ -2449,10 +3072,19 @@ echo "Switches    : auto_boot=$AUTO_ON_BOOT interval=${AUTO_MIN_INTERVAL_HOURS}h
 echo "              trash=$CLEAN_RECYCLE_BIN logs=$CLEAN_SYSTEM_LOGS internal=$TRIM_INTERNAL_CACHES external=$CLEAN_EXTERNAL_CACHES"
 echo "              thumbs=$CLEAN_THUMBNAILS media=$CLEAN_MEDIA_CACHES recents=$CLEAN_RECENTS_SNAPSHOTS ota=$CLEAN_OTA_LEFTOVERS"
 echo "              stale=$CLEAN_STALE_INSTALLS trashed=$CLEAN_MEDIASTORE_TRASH dalvik=$CLEAN_DALVIK_CACHE bugreports=$CLEAN_SHELL_BUGREPORTS"
-echo "              low_space=${AUTO_LOW_SPACE_MB}MB auto_skip=${AUTO_SKIP_CATEGORIES:-none}"
-echo "              retention=stale_${STALE_RETENTION_HOURS}h/trash_${TRASH_RETENTION_DAYS}d history_max=${HISTORY_MAX_LINES} log_max=${LOG_MAX_LINES}"
+echo "              low_space=${AUTO_LOW_SPACE_MB}MB low_space_backoff=${AUTO_LOW_SPACE_BACKOFF_HOURS}h auto_skip=${AUTO_SKIP_CATEGORIES:-none}"
+echo "              retention=stale_${STALE_RETENTION_HOURS}h/trash_${TRASH_RETENTION_DAYS}d/logs_${LOG_RETENTION_HOURS}h history_max=${HISTORY_MAX_LINES} log_max=${LOG_MAX_LINES}"
 echo "              charging_guard=$AUTO_REQUIRE_CHARGING wifi_guard=$AUTO_ONLY_ON_WIFI quiet_hours=${AUTO_QUIET_START}-${AUTO_QUIET_END} temp_guard=${AUTO_MAX_BATTERY_TEMP_C}C screen_guard=$AUTO_SCREEN_OFF_ONLY notify=$AUTO_NOTIFY"
 [ "$LOW_SPACE_TRIGGERED" = 1 ] && echo "Trigger     : low-space (free below ${AUTO_LOW_SPACE_MB} MB; minimum interval bypassed)"
+if [ "$MODE" = "auto" ] && [ "$RUN_TRIGGER" != "low_space" ] && [ "$AUTO_LOW_SPACE_BACKOFF_HOURS" -gt 0 ]; then
+  _rh_low_last="$(low_space_last_epoch)"
+  _rh_now="$(date +%s 2>/dev/null)"
+  case "$_rh_now" in ''|*[!0-9]*) _rh_now=0 ;; esac
+  if [ "$_rh_low_last" -gt 0 ] && [ "$_rh_now" -lt $((_rh_low_last + AUTO_LOW_SPACE_BACKOFF_HOURS * 3600)) ]; then
+    _rh_left=$((_rh_low_last + AUTO_LOW_SPACE_BACKOFF_HOURS * 3600 - _rh_now))
+    echo "Backoff     : low-space early trigger cooling down (${_rh_left}s left; using normal interval logic)"
+  fi
+fi
 [ "$DRY_RUN" = 1 ] && echo "Mode        : DRY RUN - nothing will be deleted"
 echo "Free before : $(human_kb "$BEFORE_KB")"
 echo "Found       : trash=$(human_kb "$RECYCLE_KB") logs=$(human_kb "$LOGS_KB") ext_cache=$(human_kb "$EXT_CACHE_KB") thumbnails=$(human_kb "$THUMBS_KB") media_cache=$(human_kb "$MEDIA_CACHE_KB") recents=$(human_kb "$RECENTS_KB") ota=$(human_kb "$OTA_KB") stale_installs=$(human_kb "$STALE_KB") internal_cache=$(human_kb "$INT_CACHE_BEFORE_KB") trashed=$(human_kb "$TRASHED_KB") dalvik=$(human_kb "$DALVIK_KB") bugreports=$(human_kb "$BUGREPORTS_KB")"
@@ -2501,12 +3133,20 @@ elif is_auto_skipped logs; then
 elif is_on "$CLEAN_SYSTEM_LOGS"; then
   if [ "$DRY_RUN" = 1 ]; then
     POTENTIAL_KB=$((POTENTIAL_KB + LOGS_KB))
-    echo "[DRY] Would clear system logs / crash dumps / ANR / tombstones: $(human_kb "$LOGS_KB")"
+    if [ "$LOG_RETENTION_HOURS" -gt 0 ]; then
+      echo "[DRY] Would clear system logs / crash dumps / ANR / tombstones older than ${LOG_RETENTION_HOURS}h: $(human_kb "$LOGS_KB")"
+    else
+      echo "[DRY] Would clear system logs / crash dumps / ANR (tombstones older than ${STALE_RETENTION_HOURS}h only): $(human_kb "$LOGS_KB")"
+    fi
   else
     clear_logs
     ACT_LOGS_KB="$LOGS_KB"
     CLEANED_KB=$((CLEANED_KB + LOGS_KB))
-    echo "[OK] System logs / crash dumps / ANR / tombstones cleared: $(human_kb "$LOGS_KB")"
+    if [ "$LOG_RETENTION_HOURS" -gt 0 ]; then
+      echo "[OK] System logs / crash dumps / ANR / tombstones older than ${LOG_RETENTION_HOURS}h cleared: $(human_kb "$LOGS_KB")"
+    else
+      echo "[OK] System logs / crash dumps / ANR cleared (tombstones older than ${STALE_RETENTION_HOURS}h only): $(human_kb "$LOGS_KB")"
+    fi
   fi
 else
   echo "[--] System logs skipped (CLEAN_SYSTEM_LOGS=0)"
@@ -2736,7 +3376,19 @@ if [ "$DRY_RUN" = 1 ]; then
 fi
 
 mkdir -p "$ROOT/data/adb" 2>/dev/null
-date +%s > "$STAMP" 2>/dev/null
+_finish_now="$(date +%s 2>/dev/null)"
+case "$_finish_now" in ''|*[!0-9]*) _finish_now="" ;; esac
+if [ -n "$_finish_now" ]; then
+  printf '%s\n' "$_finish_now" > "$STAMP" 2>/dev/null
+  if [ "$MODE" = "auto" ] && [ "$RUN_TRIGGER" = "low_space" ]; then
+    printf '%s\n' "$_finish_now" > "$LOW_SPACE_STAMP" 2>/dev/null
+  fi
+else
+  date +%s > "$STAMP" 2>/dev/null
+  if [ "$MODE" = "auto" ] && [ "$RUN_TRIGGER" = "low_space" ]; then
+    date +%s > "$LOW_SPACE_STAMP" 2>/dev/null
+  fi
+fi
 append_history
 notify_auto
 
